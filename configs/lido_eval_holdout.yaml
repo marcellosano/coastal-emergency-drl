@@ -1,0 +1,19 @@
+# Eval-context config for the autoresearch loop's per-iteration holdout
+# evaluation. The eval harness (src/gnn_drl_ews/eval/run_eval.py) loads
+# this config, then iterates over the 20 windows in
+# data/eval/lido_holdout.csv, setting hazards.named_event to each window's
+# `start_iso` in turn. So `named_event` here is left null — the harness
+# fills it per window.
+#
+# Inherits everything from lido_real (graph, demography, plan, etc.) and
+# overrides only the sampling mode.
+#
+# See notes/AUTORESEARCH.md §1.4 for the eval harness contract.
+
+extends: lido_real.yaml
+
+scenario: lido_eval_holdout
+
+hazards:
+  mode: named_event              # harness sets named_event per holdout window
+  named_event: null              # filled per-window by run_eval.py

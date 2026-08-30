@@ -1,0 +1,86 @@
+# Lido real-data scenario. Populated in M3 once GIS pull lands.
+# Same interfaces as lido_synthetic.yaml — code does not change.
+
+extends: default.yaml
+
+scenario: lido_real
+seed: 2
+
+graph:
+  source: osm
+  # Pinned graph seed: k-means zones / thresholds / capacities are identical
+  # for every env instance and every eval window regardless of episode seed.
+  seed: 2
+  # Cache populated by `python scripts/pull_lido_gis.py`.
+  # Path is relative to the working directory (repo root) by default.
+  cache_dir: data/cache/lido
+  # Number of nodes per type in the reduced operational graph.
+  # Total ~30 to match the MVP target.
+  node_counts:
+    residential: 15            # k-means zones over OSM building centroids
+    road: 8                    # top-betweenness OSM junctions, spatially thinned
+    shelter: 3                 # OSM amenity=school|hospital|townhall
+    depot: 2                   # OSM amenity=fire_station (+ fallback)
+    hazard_zone: 2             # Adriatic-side + lagoon-side
+
+hazards:
+  source: real                       # ISPRA Diga Sud Lido archive (open-sea Adriatic tide gauge)
+  T: 37                              # hazard hours: 24 scored (1..24) + 12 h forecast horizon (wave 2)
+  # ZMPS 1897 → IGM42/Tinitaly datum (IGM42 zero = ZMPS + 23.56 cm). Subtracted
+  # from the gauge series before comparing with DEM elevations; forecast_tide
+  # in the state stays in cm ZMPS (plan thresholds 110/150 are ZMPS).
+  datum_offset_cm: 23.56
+  cache_dir: data/cache/lido/hazards
+  # Sampling mode: uniform | severity | mixture | named_event
+  #   uniform     - random gap-free 24-h window from 1983-2024
+  #   severity    - random window with peak >= min_peak_cm (oversamples surges)
+  #   mixture     - w.p. mixture.p_severity a severity draw (peak >= mixture.min_peak_cm),
+  #                 else uniform. Reward-v2 training default (design §1): uniform alone
+  #                 gives P(peak >= 110 cm) ~ 1.7% per episode.
+  #   named_event - start window at named_event (ISO date in 'ora_solare' = UTC+1)
+  mode: mixture
+  mixture:
+    p_severity: 0.5
+    min_peak_cm: 115.0
+  named_event: null                  # e.g. "2022-11-22 00:00" for the 177-cm Adriatic surge
+  min_peak_cm: 100.0                 # only used when mode=severity
+  include_wind: true                 # m/s from vento/ files (2012+); pre-2012 falls back to mean
+
+  # Holdout exclusion: training samplers (uniform, severity, mixture) skip
+  # windows within +/- buffer_hours of every start_iso in every listed CSV
+  # (the reward-v2 TUNE/TEST split built by scripts/build_split.py, design §4)
+  # and of each named event, so evaluation windows are never seen during
+  # training. `named_event` mode bypasses this filter (the §6 figure and the
+  # eval harness request split windows directly).
+  # Legacy 20-window autoresearch set: data/eval/lido_holdout.csv
+  # (scripts/build_holdout_set.py) — kept on disk, no longer excluded here.
+  # See: src/gnn_drl_ews/hazards/real.py.
+  holdout_exclusions:
+    csv:
+      - data/eval/tune.csv           # 18 windows (5 low / 5 medium / 5 high / 3 severe)
+      - data/eval/test.csv           # 18 windows, disjoint by storm event
+    named_events:
+      - "2022-11-22 00:00"           # 177-cm Adriatic surge — §6 figure; also the test-severe window
+    buffer_hours: 72                 # +/- buffer applied to each excluded timestamp (wave 2: 72 h)
+
+demography:
+  source: census                     # census | footprint_proxy
+  cache_dir: data/cache/lido/census  # populated by scripts/pull_lido_census.py
+  vulnerable_definition: age_65_plus # ISTAT P27+P28+P29; standard EU civ-pro convention
+  fallback_total: 20000              # only used if source == footprint_proxy
+
+thresholds:
+  # Residential node unsafe iff effective depth >= 20 cm (and not evacuated).
+  # Legacy behaviour (any depth > 0) = 0.0. See REWARD_V2_DESIGN.md §1.
+  habitability_depth_cm: 20.0
+
+reward:
+  version: 2                          # population-normalised reward (weights_v2 from default.yaml)
+
+plan:
+  path: plans/lido.yaml               # PCE-grounded action set 
+
+training:
+  # Undiscounted: the objective is finite-horizon exposure person-hours over
+  # the 24-step episode (REWARD_V2_DESIGN.md §8). default.yaml keeps 0.99.
+  gamma: 1.0

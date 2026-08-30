@@ -1,0 +1,53 @@
+# Instance B — instance A (lido_real.yaml) + config switches only, per
+# notes/STATUS.md [ccai-v2-instance-B-prereg] as AMENDED by
+# [ccai-v2-instance-B-prereg-v2] (both written before any instance-B training).
+# Everything else — graph, plan, split, reward weights, PPO hyperparameters,
+# datum, habitability, road flooding, latency — is inherited unchanged.
+# Instance A stays the paper's headline; B is an appendix whatever it shows.
+#
+#   1. forecast emulator   hazards.forecast_error.enabled — ONE coherent
+#                          perturbed forecast surface: a single AR(1) (rho 0.8)
+#                          error series over absolute hours, sigma 2/4/6 cm at
+#                          1/6/12 h (interpolated; ISPRA 48-h sigma scaled to
+#                          a 12-h lead), smooth peak bias -5 cm * clip((true -
+#                          100)/20, 0, 1); 1-h value, 6-/12-h maxima, node
+#                          forecast depths and the mandate trigger all derive
+#                          from that surface; future wind not shown. replicas:
+#                          the error is seeded from (window start, config seed)
+#                          so the eval harness's k_seeds give 5 forecast
+#                          replicas per window, shared across policies. The
+#                          true tide still drives inundation.
+#   2. protection not free plan.action_caps.deploy_sandbags = 2 (at most two
+#                          sandbag deployments per episode) +
+#                          plan.no_stack_sandbags (a zone can be sandbagged
+#                          once; protected zones are observed with exposure 0)
+#   3. mandates masked     plan.mask_mandates_when_enforced — issue_alert /
+#                          full_evacuation are the environment's job (enforced
+#                          mandates) and are masked out of the action set.
+#
+#   Transit risk (spec-v1 §3) is DROPPED from instance B (prereg-v2 §3: inert
+#   on the pinned graph; instance A already prices lateness). The code path
+#   stays, switched off here exactly as in instance A.
+
+extends: lido_real.yaml
+
+scenario: lido_real_B
+
+hazards:
+  forecast_error:
+    enabled: true
+    sigma_1h: 2.0
+    sigma_6h: 4.0
+    sigma_12h: 6.0
+    rho: 0.8
+    peak_bias_cm: -5.0
+    replicas: true
+
+plan:
+  action_caps:
+    deploy_sandbags: 2
+  no_stack_sandbags: true
+  mask_mandates_when_enforced: true
+
+thresholds:
+  transit_risk: false

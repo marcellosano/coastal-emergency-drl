@@ -1,0 +1,41 @@
+# --- Generated / cache (reproducible from the raw inputs) ---
+data/cache/
+runs/
+cache/                    # osmnx HTTP cache — regenerable
+
+# --- Python / build ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+.venv/
+venv/
+
+# --- Editor / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- Logs / scratch ---
+*.log
+*.tmp
+scratch/
+
+# Note: notes/, plans/, configs/ are Windows directory junctions that point
+# to the shared data folder
+# transparently and tracks the file contents — that is intentional.
+
+# --- Paper / manuscript (kept outside git) ---
+paper/
+
+# --- Scratch / session artefacts ---
+session_summary.json
+summary.md
+references.bib
+references_summary.md
+best_checkpoint.pt.stub

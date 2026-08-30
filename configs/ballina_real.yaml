@@ -1,0 +1,18 @@
+extends: default.yaml
+
+scenario: ballina_real
+seed: 12
+
+graph:
+  source: osm
+  bbox: null
+  cache_dir: data/cache/ballina
+  dem_path: null
+  population_path: null
+
+hazards:
+  source: real
+  records_path: null
+
+plan:
+  path: plans/ballina_placeholder.yaml

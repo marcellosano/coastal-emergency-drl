@@ -1,0 +1,195 @@
+# Base config — all scenario configs inherit and override these defaults.
+# Synthetic ↔ real swap is a config edit, not a code change.
+
+scenario: default
+seed: 0
+
+graph:
+  source: synthetic            # synthetic | osm
+  # Graph-construction seed (k-means zones, thresholds, capacities). null →
+  # falls back to the top-level `seed` at construction time. Scenario configs
+  # pin it so env.reset(seed=...) never changes the geometry.
+  seed: null
+  # Residential zone elevation (osm source only):
+  #   median_buildings - median DEM height over the zone's building centroids (default)
+  #   centroid_point   - DEM sampled at the footprint-weighted centroid (legacy)
+  zone_elevation: median_buildings
+  # Add (dst, rev_<rel>, src) for every edge type so message passing runs
+  # both ways (road state reaches zone embeddings; depot / hazard_zone get
+  # updated). Mask / path code keys on the forward names and is unaffected.
+  add_reverse_edges: true
+  node_counts:
+    residential: 15
+    road: 8
+    shelter: 3
+    depot: 2
+    hazard_zone: 2
+  features:
+    residential: [elevation, population, vulnerable_pop, water_level, forecast_water_level, evacuated, exposure, local_flood_threshold]
+    road:        [elevation, water_level, flood_threshold, passability, blocked]
+    shelter:     [elevation, capacity, occupancy, accessible, shelter_active]
+    depot:       [resources, available]
+    hazard_zone: [intensity, type_id]
+
+hazards:
+  source: synthetic            # synthetic | real
+  # Hazard array length (hours). Must exceed env.episode_steps: reset exposes
+  # hour 0 and the 24 decisions score hours 1..24 exactly once (wave 2 hour
+  # accounting); the extra hours feed the forecast horizons below (25 + 12).
+  T: 37
+  # Forecast horizons (hours): the env exposes state["forecast_max_<h>h"] =
+  # max tide over hours t+1..t+h (cm ZMPS, like forecast_tide) for each h.
+  forecast_horizons: [6, 12]
+  # Vertical datum offset (cm) subtracted from the tide series before it is
+  # compared with node elevations (env._propagate_hazard_to_graph). 0.0 =
+  # legacy (no correction). The scalar state `forecast_tide` is NOT shifted:
+  # plan thresholds (alert 110 / full_evac 150) stay in the gauge datum.
+  datum_offset_cm: 0.0
+  # Instance-B forecast emulator (STATUS [ccai-v2-instance-B-prereg-v2] §1-2).
+  # OFF here (instance A = perfect-foresight hindcast); lido_real_B turns it
+  # on. When enabled the policy sees ONE coherent perturbed future path
+  #   p_t(k) = true(k) + sigma(k-t) * z_k + bias(k),  k = t+1..t+12,
+  # from a single AR(1)(rho) unit-variance error series z over the episode's
+  # absolute hours; sigma(h) is interpolated linearly between the sigma_1h /
+  # sigma_6h / sigma_12h knots (cm; flat beyond 12 h) and the bias is smooth:
+  # bias(k) = peak_bias_cm * clip((true(k) - 100) / 20, 0, 1). forecast_tide,
+  # forecast_max_<h>h, the per-node forecast_water_level and the enforced
+  # mandate trigger all derive from that path (so max_12h >= max_6h >= 1-h
+  # value); forecast_wind_wave = the CURRENT wind (no future wind shown).
+  # replicas: true -> the error is seeded from (window start, config seed), so
+  # run_eval's k_seeds give distinct forecast replicas per window, identical
+  # across policies for the same k; false -> one draw per window (seeded from
+  # the window start alone). The true tide still drives inundation and the
+  # reward.
+  forecast_error:
+    enabled: false
+    sigma_1h: 2.0
+    sigma_6h: 4.0
+    sigma_12h: 6.0
+    rho: 0.8
+    peak_bias_cm: -5.0
+    replicas: true
+  tide:
+    base_cm: 60.0
+    surge_amplitude_cm: 80.0
+    period_steps: 12
+    noise_cm: 5.0
+  wind_wave:
+    base_ms: 4.0
+    surge_amplitude_ms: 8.0
+    period_steps: 14
+    noise_ms: 1.0
+  # Mixture sampling (hazards.source: real, hazards.mode: mixture): each
+  # episode draws u ~ U(0,1); if u < p_severity the window comes from the
+  # severity picker (window peak >= min_peak_cm), else it is uniform. Both
+  # branches respect holdout_exclusions. Uniform alone gives
+  # P(peak >= 110 cm) ~ 1.7% per episode (design §0.5 / §1).
+  mixture:
+    p_severity: 0.5
+    min_peak_cm: 100.0
+
+thresholds:
+  alert_tide: 110.0            # cm
+  full_evac: 150.0             # cm
+  road_flood_default: 90.0     # cm
+  shelter_min_capacity: 1
+  # A residential node is *unsafe* iff its effective inundation depth (after
+  # barrier) >= this value and it is not evacuated. 0.0 = legacy (any depth
+  # > 0 counts). lido_real sets 20 cm.
+  habitability_depth_cm: 0.0
+  # A road node is flooded (impassable) iff its modeled depth >= this value;
+  # edge passability of every transport edge touching a road is recomputed
+  # hourly as NOT(flooded OR blocked-by-close_road). 0.0 = legacy (roads
+  # never flood; close_road is permanent).
+  road_impassable_depth_cm: 30.0
+  # Instance-B transit risk (STATUS [ccai-v2-instance-B-prereg] §3): a zone
+  # with people in transit (the latency hour after an evacuation order) counts
+  # as exposed (full population) if its junction road is flooded
+  # (>= road_impassable_depth_cm) that hour. OFF in instance A.
+  transit_risk: false
+
+resources:
+  initial_budget: 5
+
+reward:
+  # 1 = legacy reward (weights below; kept verbatim for reproducibility)
+  # 2 = population-normalised reward (weights_v2; REWARD_V2_DESIGN.md §2)
+  version: 1
+  weights:
+    safety: 1.0
+    connectivity: 0.5
+    damage: 0.5
+    resource_cost: 0.1
+    # Compliance shaping (per-step +/-1 signal aligned with the eval metric).
+    # Default 0.0 keeps legacy training unaffected. Override per scenario.
+    # Tier B (flagged) for autoresearch as of 2026-05-05.
+    compliance: 0.0
+  # Reward v2 (used only when version: 2):
+  #   r_t = -harm*w_h - displaced*w_d - cost*w_r - (1-connectivity)*w_c + compliance*w_m
+  # harm = unsafe_pop/P, displaced = evacuated_pop/P, cost = resource_cost/initial_budget.
+  weights_v2:
+    harm: 1.0
+    displaced: 0.2
+    cost: 0.05
+    connectivity: 0.0            # dropped (design §8): road flooding now bites through the mask, not the reward
+    compliance: 1.0              # only applies in plan.mandate_mode: shaped (forced 0 under enforced)
+
+plan:
+  path: plans/lido_placeholder.yaml
+  # Mandate obligations (issue_alert / full_evacuation), design §8:
+  #   enforced - obligations trigger from the plan thresholds on forecast_tide;
+  #              the env auto-applies the mandate effect at the trigger step
+  #              (resources exempt); compliance leaves the objective
+  #   shaped   - same threshold triggers; +/-1 compliance shaping (sensitivity only)
+  #   legacy   - pre-wave-2 mask-flip detection (reward-diagnosis tests)
+  mandate_mode: enforced
+  # Honour per-action `latency` (plans/*.yaml): a latency-L effect lands at the
+  # start of step t+L; evacuations mark the zone in transit (evacuated 0.5)
+  # meanwhile. false = every effect is immediate (legacy).
+  apply_latency: true
+  # Instance-B "protection is not free" (STATUS [ccai-v2-instance-B-prereg] §2).
+  # action_caps: {action_id: max selections per episode}; the env counts the
+  # agent's applied / queued selections and masks the action out at the cap
+  # (env-enforced mandates never count). Empty = no caps (instance A).
+  action_caps: {}
+  # no_stack_sandbags: a zone already sandbagged (or with a sandbag pending in
+  # the latency queue) is not a legal sandbag target — the env zeroes its
+  # `exposure` feature while protected (plan precondition `node.exposure > 0`),
+  # so protected zones are OBSERVED with exposure 0. false = stacking allowed.
+  no_stack_sandbags: false
+  # mask_mandates_when_enforced (STATUS [ccai-v2-instance-B-prereg-v2] §4):
+  # under mandate_mode: enforced, mask issue_alert and full_evacuation out of
+  # the mask the env returns (reset and step) — the mandates are the
+  # environment's job, so static rules fall through to their discretionary
+  # branches instead of paying for a redundant full evacuation. false =
+  # instance A (the manual mandate actions stay selectable).
+  mask_mandates_when_enforced: false
+
+env:
+  episode_steps: 24            # decisions per episode; hazards.T must be > this
+
+policy:
+  encoder: gat                 # gat | rgcn (M1 unused; reserved for M2+)
+  hidden_dim: 64
+  num_layers: 2                # 0 = `nomsg` ablation (no message passing; pooled input projections only)
+  # Scalar state keys concatenated onto the pooled graph embedding, in this
+  # order (REWARD_V2_DESIGN.md §8 "clock leak"). Deliberately EXCLUDES the
+  # episode clocks storm_phase / time_remaining — they leak eval-window
+  # timing. forecast_max_6h / forecast_max_12h = max tide over the next
+  # 6 / 12 h (cm ZMPS; env keys, read as 0.0 until the env sets them).
+  # Recorded in checkpoint policy_config; a checkpoint without the key
+  # rebuilds with the legacy clock-bearing tuple.
+  global_features: [forecast_tide, forecast_max_6h, forecast_max_12h, forecast_wind_wave, resources, preparedness]
+
+training:
+  algorithm: ppo
+  total_timesteps: 100000
+  num_envs: 8                  # parallel envs; total_timesteps is summed across them
+  rollout_length: 256
+  minibatch_size: 64
+  epochs: 4
+  gamma: 0.99                  # lido_real overrides to 1.0 (finite-horizon person-hours)
+  gae_lambda: 0.95
+  clip_range: 0.2
+  lr: 3.0e-4
+  entropy_coef: 0.01           # trainer enforces a 0.01 floor (M2-D1 hygiene)

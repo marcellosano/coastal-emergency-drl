@@ -1,0 +1,32 @@
+# Lido-shaped synthetic scenario.
+# Inherits from default.yaml; only overrides what differs.
+
+extends: default.yaml
+
+scenario: lido_synthetic
+seed: 1
+
+graph:
+  source: synthetic
+  # Lido shape hint: barrier island, single spine road. The synthetic generator
+  # uses these counts and arranges nodes along a north–south spine to mimic
+  # the topology described in Agentic/Session_Context.md §11.2.
+  node_counts:
+    residential: 15
+    road: 8
+    shelter: 3
+    depot: 2
+    hazard_zone: 2
+
+hazards:
+  source: synthetic
+  T: 24
+  # Adriatic-side surge: tide range slightly bigger than the default.
+  tide:
+    base_cm: 70.0
+    surge_amplitude_cm: 95.0
+    period_steps: 12
+    noise_cm: 6.0
+
+plan:
+  path: plans/lido.yaml             # PCE-grounded action set 

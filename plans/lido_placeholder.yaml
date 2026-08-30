@@ -1,0 +1,131 @@
+# Placeholder Lido plan. Replaced once the Protezione Civile plan
+# has been parsed. The action set is illustrative — driven by HANDOFF §3.3.
+
+plan: "Lido_PCE_v1_placeholder"
+
+hazards:
+  - id: tide
+    units: cm
+  - id: wind_wave
+    units: m/s
+
+global_features:
+  - forecast_tide
+  - storm_phase
+  - time_remaining
+  - resource_budget
+
+thresholds:
+  alert_tide: 110.0
+  full_evac: 150.0
+
+actions:
+  - id: monitor
+    description: "No-op / continue monitoring"
+    preconditions: []
+    required_data: []
+    effect:
+      type: noop
+    latency: 0
+    cost: { resources: 0 }
+
+  - id: issue_alert
+    description: "Issue public alert for predicted exceedance"
+    preconditions:
+      - "global.forecast_tide >= threshold.alert_tide"
+    required_data:
+      - global.forecast_tide
+      - node.population
+    effect:
+      type: global_flag_set
+      target: preparedness
+      value: true
+    latency: 0
+    cost: { resources: 0 }
+
+  - id: open_shelter
+    description: "Activate shelter at target node"
+    target_node_type: shelter
+    preconditions:
+      - "node.accessible == true"
+      - "node.capacity > 0"
+      - "global.resources >= 1"
+    required_data:
+      - node.capacity
+      - edge.passability
+    effect:
+      type: node_attribute_set
+      target: shelter_active
+      value: true
+    latency: 1
+    cost: { resources: 1 }
+
+  - id: close_road
+    target_node_type: road
+    preconditions:
+      - "node.water_level >= node.flood_threshold"
+    required_data:
+      - node.water_level
+      - node.flood_threshold
+    effect:
+      type: edge_attribute_set
+      target: passability
+      value: 0.0
+    latency: 0
+    cost: { resources: 0 }
+
+  - id: deploy_barrier
+    target_node_type: residential
+    preconditions:
+      - "global.resources >= 1"
+      - "node.exposure > 0"
+    required_data:
+      - node.exposure
+      - global.forecast_tide
+    effect:
+      type: node_attribute_set
+      target: local_flood_threshold
+      delta: 1.0
+    latency: 1
+    cost: { resources: 1 }
+
+  - id: assisted_evacuation
+    target_node_type: residential
+    preconditions:
+      - "node.evacuated == false"
+      - "exists path(node → shelter, passable)"
+      - "global.resources >= 1"
+    required_data:
+      - node.population
+      - graph.connectivity
+    effect:
+      type: node_attribute_set
+      target: evacuated
+      value: true
+    latency: 1
+    cost: { resources: 1 }
+
+  - id: reroute
+    description: "Switch routing to alternative passable edge"
+    preconditions:
+      - "exists alternative passable edge"
+    required_data:
+      - edge.passability
+    effect:
+      type: routing_change
+      target: rerouted
+    latency: 0
+    cost: { resources: 0 }
+
+  - id: full_evacuation
+    description: "Trigger evacuation of all residential nodes"
+    preconditions:
+      - "global.forecast_tide >= threshold.full_evac"
+    required_data:
+      - global.forecast_tide
+    effect:
+      type: global_action
+      target: all_residential
+      value: evacuated
+    latency: 1
+    cost: { resources: 3 }
