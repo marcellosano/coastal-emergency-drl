@@ -1,0 +1,102 @@
+{
+ "primary_2_4_6": {
+  "all_monitor": {
+   "harm_person_hours": 3408.599982367621,
+   "displaced_person_hours": 24170.985682508683,
+   "peak_unsafe_pop": 1169.0703152126737,
+   "return": -0.5229205486395203
+  },
+  "tiered_reference_t110_130_einf_q1": {
+   "harm_person_hours": 645.3644449869793,
+   "displaced_person_hours": 24519.046891276037,
+   "peak_unsafe_pop": 486.23524848090284,
+   "return": -0.36237123725106296
+  },
+  "ppo_default_seed0": {
+   "harm_person_hours": 645.3644449869793,
+   "displaced_person_hours": 24519.046891276037,
+   "peak_unsafe_pop": 486.23524848090284,
+   "return": -0.37503790391772973
+  },
+  "ppo_default_seed1": {
+   "harm_person_hours": 719.2084255642361,
+   "displaced_person_hours": 24513.835671657987,
+   "peak_unsafe_pop": 560.0792290581597,
+   "return": -0.3719897573388238
+  },
+  "ppo_default_seed2": {
+   "harm_person_hours": 645.3644449869793,
+   "displaced_person_hours": 24519.046891276037,
+   "peak_unsafe_pop": 486.23524848090284,
+   "return": -0.3720379039177297
+  },
+  "ppo_default_seed3": {
+   "harm_person_hours": 645.3644449869793,
+   "displaced_person_hours": 24519.046891276037,
+   "peak_unsafe_pop": 486.23524848090284,
+   "return": -0.40114901502884076
+  },
+  "ppo_default_seed4": {
+   "harm_person_hours": 710.5047359890408,
+   "displaced_person_hours": 24495.596402994794,
+   "peak_unsafe_pop": 535.7418719821505,
+   "return": -0.3682061791784088
+  },
+  "ppo_default_mean_std": {
+   "harm_person_hours": [
+    673.161299302843,
+    38.186599187544836
+   ]
+  }
+ },
+ "stress_3_8_12": {
+  "all_monitor": {
+   "harm_person_hours": 3541.582980685764,
+   "displaced_person_hours": 21515.701860894096,
+   "peak_unsafe_pop": 1227.0226019965278,
+   "return": -0.49766686968608653
+  },
+  "tiered_reference_t110_130_einf_q1": {
+   "harm_person_hours": 761.6974405924481,
+   "displaced_person_hours": 21821.62983398437,
+   "peak_unsafe_pop": 567.0651326497396,
+   "return": -0.3365267032386606
+  },
+  "ppo_default_seed0": {
+   "harm_person_hours": 750.2586480034722,
+   "displaced_person_hours": 21821.62983398437,
+   "peak_unsafe_pop": 555.6263400607638,
+   "return": -0.34713436304028616
+  },
+  "ppo_default_seed1": {
+   "harm_person_hours": 835.5414211697049,
+   "displaced_person_hours": 21816.418614366317,
+   "peak_unsafe_pop": 640.9091132269966,
+   "return": -0.3450341122153102
+  },
+  "ppo_default_seed2": {
+   "harm_person_hours": 750.2586480034722,
+   "displaced_person_hours": 21821.62983398437,
+   "peak_unsafe_pop": 555.6263400607638,
+   "return": -0.3444676963736194
+  },
+  "ppo_default_seed3": {
+   "harm_person_hours": 750.2586480034722,
+   "displaced_person_hours": 21821.62983398437,
+   "peak_unsafe_pop": 555.6263400607638,
+   "return": -0.37357880748473055
+  },
+  "ppo_default_seed4": {
+   "harm_person_hours": 812.7933278401694,
+   "displaced_person_hours": 21800.78495551215,
+   "peak_unsafe_pop": 599.9217407226562,
+   "return": -0.34028151004936497
+  },
+  "ppo_default_mean_std": {
+   "harm_person_hours": [
+    779.8221386040582,
+    41.27268375919671
+   ]
+  }
+ }
+}

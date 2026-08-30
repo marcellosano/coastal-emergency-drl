@@ -1,0 +1,123 @@
+{
+  "seed": 42,
+  "window_hours": 37,
+  "episode_hours": 25,
+  "forecast_horizon_hours": 12,
+  "scored_transitions": 24,
+  "peak_offset_hours": 10,
+  "event_gap_hours": 72,
+  "min_separation_hours": 72,
+  "bin_edges_cm": {
+    "low": [
+      null,
+      110.0
+    ],
+    "medium": [
+      110.0,
+      130.0
+    ],
+    "high": [
+      130.0,
+      150.0
+    ],
+    "severe": [
+      150.0,
+      null
+    ]
+  },
+  "definitions": {
+    "window": "37 gap-free hourly levels from start_iso = hazards.T: a 25-h episode window (hour 0 = initial state, hours 1..24 = 24 scored transitions) + a 12-h forecast horizon exposed to the policy as lookahead features, never scored",
+    "event": "contiguous run of hours >= bin threshold, runs merged when the gap between them is <= 72 h; event assigned to the highest bin its peak reaches",
+    "window_start": "event peak hour - 10 h (peak at hour 10); nearest gap-free start if that window has gaps",
+    "high_medium_eligibility": "event window (37 h) keeps >= 72 h clear of every severe event run",
+    "low": "uniform over gap-free 37 h windows whose 37-h maximum is < 110 cm and >= 72 h from every other chosen window (both sets)",
+    "severe": "fixed assignment by event date (peak date or window-start date): 2 events to TRAIN (not in either CSV), 1 to tune, 3 to test",
+    "peak_cm": "max level over the 37-h window (ZMPS cm); for event bins this is the event peak at hour 10",
+    "event_peak_iso": "timestamp of the event peak (window argmax for low)"
+  },
+  "severe_assignment": {
+    "train": [
+      "2008-12-01",
+      "2013-02-11"
+    ],
+    "tune": [
+      "1986-01-31"
+    ],
+    "test": [
+      "1992-12-08",
+      "2022-11-22",
+      "2023-10-30"
+    ]
+  },
+  "severe_train_events": [
+    {
+      "label": "2008-12-01",
+      "event_peak_iso": "2008-12-01 10:00:00",
+      "peak_cm": 152.0,
+      "window_start_iso_if_replayed": "2008-12-01 00:00:00",
+      "run_start_iso": "2008-12-01 10:00:00",
+      "run_end_iso": "2008-12-01 10:00:00"
+    },
+    {
+      "label": "2013-02-11",
+      "event_peak_iso": "2013-02-11 23:00:00",
+      "peak_cm": 152.0,
+      "window_start_iso_if_replayed": "2013-02-11 13:00:00",
+      "run_start_iso": "2013-02-11 23:00:00",
+      "run_end_iso": "2013-02-11 23:00:00"
+    }
+  ],
+  "n_events_raw_per_threshold": {
+    "severe": 6,
+    "high": 26,
+    "medium": 124
+  },
+  "n_events_per_bin": {
+    "severe": 6,
+    "high": 20,
+    "medium": 99
+  },
+  "n_events_excluded_near_severe": {
+    "high": 0,
+    "medium": 0
+  },
+  "n_events_eligible": {
+    "high": 20,
+    "medium": 99,
+    "low": 338399
+  },
+  "n_low_draws_rejected": 0,
+  "n_valid_windows_total": 346104,
+  "n_per_bin_per_set": {
+    "tune": {
+      "low": 5,
+      "medium": 5,
+      "high": 5,
+      "severe": 1
+    },
+    "test": {
+      "low": 5,
+      "medium": 5,
+      "high": 5,
+      "severe": 3
+    }
+  },
+  "n_windows_per_set": {
+    "tune": 16,
+    "test": 18
+  },
+  "archive": {
+    "first_timestamp": "1983-01-01 01:00:00",
+    "last_timestamp": "2025-01-01 00:00:00",
+    "n_hourly_rows": 368184,
+    "n_nan_hours": 20526,
+    "level_cm_range": [
+      -87.0,
+      177.0
+    ]
+  },
+  "datum": "ZMPS (Zero Mareografico Punta della Salute)",
+  "time": "ora_solare (UTC+1, no DST). Timestamps naive.",
+  "generated_at_utc": "2026-08-28T11:42:36Z",
+  "source_csv": "data/cache/lido/hazards/water_level_hourly.csv"
+}

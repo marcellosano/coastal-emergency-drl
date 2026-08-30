@@ -1,0 +1,52 @@
+{
+  "seed": 3,
+  "total_timesteps": 500000,
+  "num_envs": 8,
+  "n_episodes": 20832,
+  "n_updates": 244,
+  "mean_episodic_return": -0.044573435268029274,
+  "final_episodic_return": -0.05000000000000001,
+  "wallclock_s": 9621.821197271347,
+  "gamma": 1.0,
+  "global_features": [
+    "forecast_tide",
+    "forecast_max_6h",
+    "forecast_max_12h",
+    "forecast_wind_wave",
+    "resources",
+    "preparedness"
+  ],
+  "action_names": [
+    "monitor",
+    "issue_alert",
+    "deploy_sandbags",
+    "close_road",
+    "open_shelter",
+    "assisted_evacuation",
+    "full_evacuation"
+  ],
+  "final_diagnostics": {
+    "update": 244,
+    "env_step": 62464,
+    "total_steps": 499712,
+    "episodes": 20816,
+    "recent_return": -0.05653106178537026,
+    "rollout_return": -0.05150776544634257,
+    "entropy": 0.22233389236443202,
+    "approx_kl": 0.005062500975327566,
+    "clip_frac": 0.0712890625,
+    "policy_loss": -0.0049686404527165,
+    "value_loss": 1.624400843525109e-05,
+    "explained_variance": 0.9012045877750273,
+    "action_freq": {
+      "0": 0.783203125,
+      "1": 0.0,
+      "2": 0.0859375,
+      "3": 0.0,
+      "4": 0.130859375,
+      "5": 0.0,
+      "6": 0.0
+    },
+    "wall_s": 9618.271716594696
+  }
+}

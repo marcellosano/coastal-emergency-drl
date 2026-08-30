@@ -1,0 +1,2410 @@
+{
+ "sweep_id": "v2-main",
+ "total_timesteps": 500000,
+ "sets": {
+  "tune": "/opt/gnn_drl_ews/data/eval/tune.csv",
+  "test": "/opt/gnn_drl_ews/data/eval/test.csv"
+ },
+ "variant_overrides": {
+  "default": {},
+  "wd0.1": {
+   "reward.weights_v2.displaced": "0.1"
+  },
+  "wd0.4": {
+   "reward.weights_v2.displaced": "0.4"
+  },
+  "nomsg": {
+   "policy.num_layers": "0"
+  }
+ },
+ "variants": {
+  "default": [
+   {
+    "seed": 0,
+    "tune": {
+     "plan_compliance": 1.0,
+     "return": -0.2764021411891764,
+     "success_rate": 0.8125,
+     "success": 0.8125,
+     "success_final_step": 1.0,
+     "harm_ph": 0.027636726318651248,
+     "displaced_ph": 0.9938270743526254,
+     "peak_unsafe": 0.01602415094345175,
+     "harm_person_hours": 435.63774394989014,
+     "displaced_person_hours": 15665.697143554686,
+     "peak_unsafe_pop": 252.58870697021484,
+     "mandates_auto": 0.75,
+     "first_flood_step": 8.666666666666666,
+     "first_evac_step": null,
+     "evac_lead_h": null,
+     "resources_left": 0.0,
+     "n_act_monitor": 18.6875,
+     "n_act_issue_alert": 0.0,
+     "n_act_deploy_sandbags": 5.0,
+     "n_act_close_road": 0.3125,
+     "n_act_open_shelter": 0.0,
+     "n_act_assisted_evacuation": 0.0,
+     "n_act_full_evacuation": 0.0
+    },
+    "test": {
+     "plan_compliance": 1.0,
+     "return": -0.5983243156817886,
+     "success_rate": 0.7777777777777778,
+     "success": 0.7777777777777778,
+     "success_final_step": 1.0,
+     "harm_ph": 0.01589668186896155,
+     "displaced_ph": 2.664915946841912,
+     "peak_unsafe": 0.011148785293123993,
+     "harm_person_hours": 250.57941182454428,
+     "displaced_person_hours": 42007.07267252604,
+     "peak_unsafe_pop": 175.73831346299914,
+     "mandates_auto": 0.8888888888888888,
+     "first_flood_step": 8.25,
+     "first_evac_step": null,
+     "evac_lead_h": null,
+     "resources_left": 0.05555555555555555,
+     "n_act_monitor": 18.666666666666668,
+     "n_act_issue_alert": 0.0,
+     "n_act_deploy_sandbags": 4.944444444444445,
+     "n_act_close_road": 0.3888888888888889,
+     "n_act_open_shelter": 0.0,
+     "n_act_assisted_evacuation": 0.0,
+     "n_act_full_evacuation": 0.0
+    }
+   },
+   {
+    "seed": 1,
+    "tune": {
+     "plan_compliance": 1.0,
+     "return": -0.2764021411891764,
+     "success_rate": 0.8125,
+     "success": 0.8125,
+     "success_final_step": 1.0,
+     "harm_ph": 0.027636726318651248,
+     "displaced_ph": 0.9938270743526254,
+     "peak_unsafe": 0.01602415094345175,
+     "harm_person_hours": 435.63774394989014,
+     "displaced_person_hours": 15665.697143554686,
+     "peak_unsafe_pop": 252.58870697021484,
+     "mandates_auto": 0.75,
+     "first_flood_step": 8.666666666666666,
+     "first_evac_step": null,
+     "evac_lead_h": null,
+     "resources_left": 0.0,
+     "n_act_monitor": 18.6875,
+     "n_act_issue_alert": 0.0,
+     "n_act_deploy_sandbags": 5.0,
+     "n_act_close_road": 0.3125,
+     "n_act_open_shelter": 0.0,
+     "n_act_assisted_evacuation": 0.0,
+     "n_act_full_evacuation": 0.0
+    },
+    "test": {
+     "plan_compliance": 1.0,
+     "return": -0.5988798712373441,
+     "success_rate": 0.7777777777777778,
+     "success": 0.7777777777777778,
+     "success_final_step": 1.0,
+     "harm_ph": 0.01589668186896155,
+     "displaced_ph": 2.664915946841912,
+     "peak_unsafe": 0.011148785293123993,
+     "harm_person_hours": 250.57941182454428,
+     "displaced_person_hours": 42007.07267252604,
+     "peak_unsafe_pop": 175.73831346299914,
+     "mandates_auto": 0.8888888888888888,
+     "first_flood_step": 8.25,
+     "first_evac_step": null,
+     "evac_lead_h": null,
+     "resources_left": 0.0,
+     "n_act_monitor": 18.555555555555557,
+     "n_act_issue_alert": 0.0,
+     "n_act_deploy_sandbags": 5.0,
+     "n_act_close_road": 0.4444444444444444,
+     "n_act_open_shelter": 0.0,
+     "n_act_assisted_evacuation": 0.0,
+     "n_act_full_evacuation": 0.0
+    }
+   },
+   {
+    "seed": 2,
+    "tune": {
+     "plan_compliance": 1.0,
+     "return": -0.2764021411891764,
+     "success_rate": 0.8125,
+     "success": 0.8125,
+     "success_final_step": 1.0,
+     "harm_ph": 0.027636726318651248,
+     "displaced_ph": 0.9938270743526254,
+     "peak_unsafe": 0.01602415094345175,
+     "harm_person_hours": 435.63774394989014,
+     "displaced_person_hours": 15665.697143554686,
+     "peak_unsafe_pop": 252.58870697021484,
+     "mandates_auto": 0.75,
+     "first_flood_step": 8.666666666666666,
+     "first_evac_step": null,
+     "evac_lead_h": null,
+     "resources_left": 0.0,
+     "n_act_monitor": 17.5625,
+     "n_act_issue_alert": 0.0,
+     "n_act_deploy_sandbags": 2.0,
+     "n_act_close_road": 0.4375,
+     "n_act_open_shelter": 4.0,
+     "n_act_assisted_evacuation": 0.0,
+     "n_act_full_evacuation": 0.0
+    },
+    "test": {
+     "plan_compliance": 1.0,
+     "return": -0.5988798712373441,
+     "success_rate": 0.7777777777777778,
+     "success": 0.7777777777777778,
+     "success_final_step": 1.0,
+     "harm_ph": 0.01589668186896155,
+     "displaced_ph": 2.664915946841912,
+     "peak_unsafe": 0.011148785293123993,
+     "harm_person_hours": 250.57941182454428,
+     "displaced_person_hours": 42007.07267252604,
+     "peak_unsafe_pop": 175.73831346299914,
+     "mandates_auto": 0.8888888888888888,
+     "first_flood_step": 8.25,
+     "first_evac_step": null,
+     "evac_lead_h": null,
+     "resources_left": 0.0,
+     "n_act_monitor": 17.61111111111111,
+     "n_act_issue_alert": 0.0,
+     "n_act_deploy_sandbags": 2.0555555555555554,
+     "n_act_close_road": 0.5,
+     "n_act_open_shelter": 3.8333333333333335,
+     "n_act_assisted_evacuation": 0.0,
+     "n_act_full_evacuation": 0.0
+    }
+   },
+   {
+    "seed": 3,
+    "tune": {
+     "plan_compliance": 1.0,
+     "return": -0.2757771411891764,
+     "success_rate": 0.8125,
+     "success": 0.8125,
+     "success_final_step": 1.0,
+     "harm_ph": 0.027636726318651248,
+     "displaced_ph": 0.9938270743526254,
+     "peak_unsafe": 0.01602415094345175,
+     "harm_person_hours": 435.63774394989014,
+     "displaced_person_hours": 15665.697143554686,
+     "peak_unsafe_pop": 252.58870697021484,
+     "mandates_auto": 0.75,
+     "first_flood_step": 8.666666666666666,
+     "first_evac_step": null,
+     "evac_lead_h": null,
+     "resources_left": 0.0625,
+     "n_act_monitor": 19.0,
+     "n_act_issue_alert": 0.0,
+     "n_act_deploy_sandbags": 4.9375,
+     "n_act_close_road": 0.0625,
+     "n_act_open_shelter": 0.0,
+     "n_act_assisted_evacuation": 0.0,
+     "n_act_full_evacuation": 0.0
+    },
+    "test": {
+     "plan_compliance": 1.0,
+     "return": -0.5983243156817886,
+     "success_rate": 0.7777777777777778,
+     "success": 0.7777777777777778,
+     "success_final_step": 1.0,
+     "harm_ph": 0.01589668186896155,
+     "displaced_ph": 2.664915946841912,
+     "peak_unsafe": 0.011148785293123993,
+     "harm_person_hours": 250.57941182454428,
+     "displaced_person_hours": 42007.07267252604,
+     "peak_unsafe_pop": 175.73831346299914,
+     "mandates_auto": 0.8888888888888888,
+     "first_flood_step": 8.25,
+     "first_evac_step": null,
+     "evac_lead_h": null,
+     "resources_left": 0.05555555555555555,
+     "n_act_monitor": 19.0,
+     "n_act_issue_alert": 0.0,
+     "n_act_deploy_sandbags": 4.944444444444445,
+     "n_act_close_road": 0.05555555555555555,
+     "n_act_open_shelter": 0.0,
+     "n_act_assisted_evacuation": 0.0,
+     "n_act_full_evacuation": 0.0
+    }
+   },
+   {
+    "seed": 4,
+    "tune": {
+     "plan_compliance": 1.0,
+     "return": -0.24918320394255958,
+     "success_rate": 0.75,
+     "success": 0.75,
+     "success_final_step": 1.0,
+     "harm_ph": 0.03580055355036406,
+     "displaced_ph": 0.9856632519609774,
+     "peak_unsafe": 0.020106064559308155,
+     "harm_person_hours": 564.3241605758667,
+     "displaced_person_hours": 15537.010803222656,
+     "peak_unsafe_pop": 316.9319152832031,
+     "mandates_auto": 0.75,
+     "first_flood_step": 7.75,
+     "first_evac_step": 7.0,
+     "evac_lead_h": null,
+     "resources_left": 3.375,
+     "n_act_monitor": 22.5,
+     "n_act_issue_alert": 0.0,
+     "n_act_deploy_sandbags": 1.4375,
+     "n_act_close_road": 0.0,
+     "n_act_open_shelter": 0.0,
+     "n_act_assisted_evacuation": 0.0,
+     "n_act_full_evacuation": 0.0625
+    },
+    "test": {
+     "plan_compliance": 1.0,
+     "return": -0.5719526833403275,
+     "success_rate": 0.7222222222222222,
+     "success": 0.7222222222222222,
+     "success_final_step": 1.0,
+     "harm_ph": 0.019525049527500574,
+     "displaced_ph": 2.664915946841912,
+     "peak_unsafe": 0.014777152951663021,
+     "harm_person_hours": 307.77337476942273,
+     "displaced_person_hours": 42007.07267252604,
+     "peak_unsafe_pop": 232.9322764078776,
+     "mandates_auto": 0.8888888888888888,
+     "first_flood_step": 8.2,
+     "first_evac_step": 8.0,
+     "evac_lead_h": -1.0,
+     "resources_left": 3.0555555555555554,
+     "n_act_monitor": 22.38888888888889,
+     "n_act_issue_alert": 0.0,
+     "n_act_deploy_sandbags": 1.4444444444444444,
+     "n_act_close_road": 0.0,
+     "n_act_open_shelter": 0.0,
+     "n_act_assisted_evacuation": 0.0,
+     "n_act_full_evacuation": 0.16666666666666666
+    }
+   }
+  ],
+  "wd0.1": [
+   {
+    "seed": 0,
+    "tune": {
+     "plan_compliance": 1.0,
+     "return": -0.1770194337539138,
+     "success_rate": 0.8125,
+     "success": 0.8125,
+     "success_final_step": 1.0,
+     "harm_ph": 0.027636726318651248,
+     "displaced_ph": 0.9938270743526254,
+     "peak_unsafe": 0.01602415094345175,
+     "harm_person_hours": 435.63774394989014,
+     "displaced_person_hours": 15665.697143554686,
+     "peak_unsafe_pop": 252.58870697021484,
+     "mandates_auto": 0.75,
+     "first_flood_step": 8.666666666666666,
+     "first_evac_step": null,
+     "evac_lead_h": null,
+     "resources_left": 0.0,
+     "n_act_monitor": 19.0,
+     "n_act_issue_alert": 0.0,
+     "n_act_deploy_sandbags": 5.0,
+     "n_act_close_road": 0.0,
+     "n_act_open_shelter": 0.0,
+     "n_act_assisted_evacuation": 0.0,
+     "n_act_full_evacuation": 0.0
+    },
+    "test": {
+     "plan_compliance": 1.0,
+     "return": -0.33238827655315284,
+     "success_rate": 0.7777777777777778,
+     "success": 0.7777777777777778,
+     "success_final_step": 1.0,
+     "harm_ph": 0.01589668186896155,
+     "displaced_ph": 2.664915946841912,
+     "peak_unsafe": 0.011148785293123993,
+     "harm_person_hours": 250.57941182454428,
+     "displaced_person_hours": 42007.07267252604,
+     "peak_unsafe_pop": 175.73831346299914,
+     "mandates_auto": 0.8888888888888888,
+     "first_flood_step": 8.25,
+     "first_evac_step": null,
+     "evac_lead_h": null,
+     "resources_left": 0.0,
+     "n_act_monitor": 19.0,
+     "n_act_issue_alert": 0.0,
+     "n_act_deploy_sandbags": 5.0,
+     "n_act_close_road": 0.0,
+     "n_act_open_shelter": 0.0,
+     "n_act_assisted_evacuation": 0.0,
+     "n_act_full_evacuation": 0.0
+    }
+   },
+   {
+    "seed": 1,
+    "tune": {
+     "plan_compliance": 1.0,
+     "return": -0.1770194337539138,
+     "success_rate": 0.8125,
+     "success": 0.8125,
+     "success_final_step": 1.0,
+     "harm_ph": 0.027636726318651248,
+     "displaced_ph": 0.9938270743526254,
+     "peak_unsafe": 0.01602415094345175,
+     "harm_person_hours": 435.63774394989014,
+     "displaced_person_hours": 15665.697143554686,
+     "peak_unsafe_pop": 252.58870697021484,
+     "mandates_auto": 0.75,
+     "first_flood_step": 8.666666666666666,
+     "first_evac_step": null,
+     "evac_lead_h": null,
+     "resources_left": 0.0,
+     "n_act_monitor": 19.0,
+     "n_act_issue_alert": 0.0,
+     "n_act_deploy_sandbags": 4.25,
+     "n_act_close_road": 0.0,
+     "n_act_open_shelter": 0.75,
+     "n_act_assisted_evacuation": 0.0,
+     "n_act_full_evacuation": 0.0
+    },
+    "test": {
+     "plan_compliance": 1.0,
+     "return": -0.33238827655315284,
+     "success_rate": 0.7777777777777778,
+     "success": 0.7777777777777778,
+     "success_final_step": 1.0,
+     "harm_ph": 0.01589668186896155,
+     "displaced_ph": 2.664915946841912,
+     "peak_unsafe": 0.011148785293123993,
+     "harm_person_hours": 250.57941182454428,
+     "displaced_person_hours": 42007.07267252604,
+     "peak_unsafe_pop": 175.73831346299914,
+     "mandates_auto": 0.8888888888888888,
+     "first_flood_step": 8.25,
+     "first_evac_step": null,
+     "evac_lead_h": null,
+     "resources_left": 0.0,
+     "n_act_monitor": 19.0,
+     "n_act_issue_alert": 0.0,
+     "n_act_deploy_sandbags": 4.222222222222222,
+     "n_act_close_road": 0.0,
+     "n_act_open_shelter": 0.7777777777777778,
+     "n_act_assisted_evacuation": 0.0,
+     "n_act_full_evacuation": 0.0
+    }
+   },
+   {
+    "seed": 2,
+    "tune": {
+     "plan_compliance": 1.0,
+     "return": -0.2086803782120877,
+     "success_rate": 0.4375,
+     "success": 0.4375,
+     "success_final_step": 1.0,
+     "harm_ph": 0.0684558624772153,
+     "displaced_ph": 0.9897451573487237,
+     "peak_unsafe": 0.040515632638590184,
+     "harm_person_hours": 1079.069827079773,
+     "displaced_person_hours": 15601.353881835938,
+     "peak_unsafe_pop": 638.6479568481445,
+     "mandates_auto": 0.75,
+     "first_flood_step": 7.333333333333333,
+     "first_evac_step": null,
+     "evac_lead_h": null,
+     "resources_left": 0.875,
+     "n_act_monitor": 18.375,
+     "n_act_issue_alert": 0.0,
+     "n_act_deploy_sandbags": 1.125,
+     "n_act_close_road": 0.5,
+     "n_act_open_shelter": 4.0,
+     "n_act_assisted_evacuation": 0.0,
+     "n_act_full_evacuation": 0.0
+    },
+    "test": {
+     "plan_compliance": 1.0,
+     "return": -0.3639895884063665,
+     "success_rate": 0.3888888888888889,
+     "success": 0.3888888888888889,
+     "success_final_step": 1.0,
+     "harm_ph": 0.05580872611289086,
+     "displaced_ph": 2.6540308451569796,
+     "peak_unsafe": 0.042151102078526355,
+     "harm_person_hours": 879.7130042182075,
+     "displaced_person_hours": 41835.49080403646,
+     "peak_unsafe_pop": 664.4278632269966,
+     "mandates_auto": 0.8888888888888888,
+     "first_flood_step": 7.636363636363637,
+     "first_evac_step": null,
+     "evac_lead_h": null,
+     "resources_left": 0.7222222222222222,
+     "n_act_monitor": 18.333333333333332,
+     "n_act_issue_alert": 0.0,
+     "n_act_deploy_sandbags": 1.2777777777777777,
+     "n_act_close_road": 0.4444444444444444,
+     "n_act_open_shelter": 3.9444444444444446,
+     "n_act_assisted_evacuation": 0.0,
+     "n_act_full_evacuation": 0.0
+    }
+   },
+   {
+    "seed": 3,
+    "tune": {
+     "plan_compliance": 1.0,
+     "return": -0.19154974268076508,
+     "success_rate": 0.625,
+     "success": 0.625,
+     "success_final_step": 1.0,
+     "harm_ph": 0.06029203524550249,
+     "displaced_ph": 0.9938270743526254,
+     "peak_unsafe": 0.028269891791020966,
+     "harm_person_hours": 950.3834104537964,
+     "displaced_person_hours": 15665.697143554686,
+     "peak_unsafe_pop": 445.6183319091797,
+     "mandates_auto": 0.75,
+     "first_flood_step": 7.666666666666667,
+     "first_evac_step": null,
+     "evac_lead_h": null,
+     "resources_left": 1.8125,
+     "n_act_monitor": 20.25,
+     "n_act_issue_alert": 0.0,
+     "n_act_deploy_sandbags": 0.5,
+     "n_act_close_road": 0.0,
+     "n_act_open_shelter": 3.25,
+     "n_act_assisted_evacuation": 0.0,
+     "n_act_full_evacuation": 0.0
+    },
+    "test": {
+     "plan_compliance": 1.0,
+     "return": -0.35652944589641233,
+     "success_rate": 0.4444444444444444,
+     "success": 0.4444444444444444,
+     "success_final_step": 1.0,
+     "harm_ph": 0.05943709377142987,
+     "displaced_ph": 2.6431457434720462,
+     "peak_unsafe": 0.03572086283217274,
+     "harm_person_hours": 936.9069671630859,
+     "displaced_person_hours": 41663.908935546875,
+     "peak_unsafe_pop": 563.067995707194,
+     "mandates_auto": 0.8888888888888888,
+     "first_flood_step": 7.7,
+     "first_evac_step": null,
+     "evac_lead_h": null,
+     "resources_left": 1.7222222222222223,
+     "n_act_monitor": 20.0,
+     "n_act_issue_alert": 0.0,
+     "n_act_deploy_sandbags": 0.5,
+     "n_act_close_road": 0.0,
+     "n_act_open_shelter": 3.5,
+     "n_act_assisted_evacuation": 0.0,
+     "n_act_full_evacuation": 0.0
+    }
+   },
+   {
+    "seed": 4,
+    "tune": {
+     "plan_compliance": 1.0,
+     "return": -0.16393326098562663,
+     "success_rate": 0.8125,
+     "success": 0.8125,
+     "success_final_step": 1.0,
+     "harm_ph": 0.03580055355036406,
+     "displaced_ph": 0.9938270743526254,
+     "peak_unsafe": 0.01602415094345175,
+     "harm_person_hours": 564.3241605758667,
+     "displaced_person_hours": 15665.697143554686,
+     "peak_unsafe_pop": 252.58870697021484,
+     "mandates_auto": 0.75,
+     "first_flood_step": 7.0,
+     "first_evac_step": null,
+     "evac_lead_h": null,
+     "resources_left": 2.125,
+     "n_act_monitor": 20.9375,
+     "n_act_issue_alert": 0.0,
+     "n_act_deploy_sandbags": 2.875,
+     "n_act_close_road": 0.1875,
+     "n_act_open_shelter": 0.0,
+     "n_act_assisted_evacuation": 0.0,
+     "n_act_full_evacuation": 0.0
+    },
+    "test": {
+     "plan_compliance": 1.0,
+     "return": -0.31546108865613626,
+     "success_rate": 0.7222222222222222,
+     "success": 0.7222222222222222,
+     "success_final_step": 1.0,
+     "harm_ph": 0.019525049527500574,
+     "displaced_ph": 2.664915946841912,
+     "peak_unsafe": 0.014777152951663021,
+     "harm_person_hours": 307.77337476942273,
+     "displaced_person_hours": 42007.07267252604,
+     "peak_unsafe_pop": 232.9322764078776,
+     "mandates_auto": 0.8888888888888888,
+     "first_flood_step": 8.2,
+     "first_evac_step": null,
+     "evac_lead_h": null,
+     "resources_left": 2.0555555555555554,
+     "n_act_monitor": 20.88888888888889,
+     "n_act_issue_alert": 0.0,
+     "n_act_deploy_sandbags": 2.9444444444444446,
+     "n_act_close_road": 0.16666666666666666,
+     "n_act_open_shelter": 0.0,
+     "n_act_assisted_evacuation": 0.0,
+     "n_act_full_evacuation": 0.0
+    }
+   }
+  ],
+  "wd0.4": [
+   {
+    "seed": 0,
+    "tune": {
+     "plan_compliance": 1.0,
+     "return": -0.47516755605970146,
+     "success_rate": 0.8125,
+     "success": 0.8125,
+     "success_final_step": 1.0,
+     "harm_ph": 0.027636726318651248,
+     "displaced_ph": 0.9938270743526254,
+     "peak_unsafe": 0.01602415094345175,
+     "harm_person_hours": 435.63774394989014,
+     "displaced_person_hours": 15665.697143554686,
+     "peak_unsafe_pop": 252.58870697021484,
+     "mandates_auto": 0.75,
+     "first_flood_step": 8.666666666666666,
+     "first_evac_step": null,
+     "evac_lead_h": null,
+     "resources_left": 0.0,
+     "n_act_monitor": 18.5,
+     "n_act_issue_alert": 0.0,
+     "n_act_deploy_sandbags": 4.5,
+     "n_act_close_road": 0.5,
+     "n_act_open_shelter": 0.5,
+     "n_act_assisted_evacuation": 0.0,
+     "n_act_full_evacuation": 0.0
+    },
+    "test": {
+     "plan_compliance": 1.0,
+     "return": -1.1318630606057265,
+     "success_rate": 0.7777777777777778,
+     "success": 0.7777777777777778,
+     "success_final_step": 1.0,
+     "harm_ph": 0.01589668186896155,
+     "displaced_ph": 2.664915946841912,
+     "peak_unsafe": 0.011148785293123993,
+     "harm_person_hours": 250.57941182454428,
+     "displaced_person_hours": 42007.07267252604,
+     "peak_unsafe_pop": 175.73831346299914,
+     "mandates_auto": 0.8888888888888888,
+     "first_flood_step": 8.25,
+     "first_evac_step": null,
+     "evac_lead_h": null,
+     "resources_left": 0.0,
+     "n_act_monitor": 18.5,
+     "n_act_issue_alert": 0.0,
+     "n_act_deploy_sandbags": 4.444444444444445,
+     "n_act_close_road": 0.5,
+     "n_act_open_shelter": 0.5555555555555556,
+     "n_act_assisted_evacuation": 0.0,
+     "n_act_full_evacuation": 0.0
+    }
+   },
+   {
+    "seed": 1,
+    "tune": {
+     "plan_compliance": 1.0,
+     "return": -0.47516755605970146,
+     "success_rate": 0.8125,
+     "success": 0.8125,
+     "success_final_step": 1.0,
+     "harm_ph": 0.027636726318651248,
+     "displaced_ph": 0.9938270743526254,
+     "peak_unsafe": 0.01602415094345175,
+     "harm_person_hours": 435.63774394989014,
+     "displaced_person_hours": 15665.697143554686,
+     "peak_unsafe_pop": 252.58870697021484,
+     "mandates_auto": 0.75,
+     "first_flood_step": 8.666666666666666,
+     "first_evac_step": null,
+     "evac_lead_h": null,
+     "resources_left": 0.0,
+     "n_act_monitor": 18.5,
+     "n_act_issue_alert": 0.0,
+     "n_act_deploy_sandbags": 2.625,
+     "n_act_close_road": 0.0,
+     "n_act_open_shelter": 2.875,
+     "n_act_assisted_evacuation": 0.0,
+     "n_act_full_evacuation": 0.0
+    },
+    "test": {
+     "plan_compliance": 1.0,
+     "return": -1.1318630606057265,
+     "success_rate": 0.7777777777777778,
+     "success": 0.7777777777777778,
+     "success_final_step": 1.0,
+     "harm_ph": 0.01589668186896155,
+     "displaced_ph": 2.664915946841912,
+     "peak_unsafe": 0.011148785293123993,
+     "harm_person_hours": 250.57941182454428,
+     "displaced_person_hours": 42007.07267252604,
+     "peak_unsafe_pop": 175.73831346299914,
+     "mandates_auto": 0.8888888888888888,
+     "first_flood_step": 8.25,
+     "first_evac_step": null,
+     "evac_lead_h": null,
+     "resources_left": 0.0,
+     "n_act_monitor": 18.61111111111111,
+     "n_act_issue_alert": 0.0,
+     "n_act_deploy_sandbags": 3.0555555555555554,
+     "n_act_close_road": 0.0,
+     "n_act_open_shelter": 2.3333333333333335,
+     "n_act_assisted_evacuation": 0.0,
+     "n_act_full_evacuation": 0.0
+    }
+   },
+   {
+    "seed": 2,
+    "tune": {
+     "plan_compliance": 1.0,
+     "return": -0.47516755605970146,
+     "success_rate": 0.8125,
+     "success": 0.8125,
+     "success_final_step": 1.0,
+     "harm_ph": 0.027636726318651248,
+     "displaced_ph": 0.9938270743526254,
+     "peak_unsafe": 0.01602415094345175,
+     "harm_person_hours": 435.63774394989014,
+     "displaced_person_hours": 15665.697143554686,
+     "peak_unsafe_pop": 252.58870697021484,
+     "mandates_auto": 0.75,
+     "first_flood_step": 8.666666666666666,
+     "first_evac_step": null,
+     "evac_lead_h": null,
+     "resources_left": 0.0,
+     "n_act_monitor": 17.625,
+     "n_act_issue_alert": 0.0,
+     "n_act_deploy_sandbags": 2.0,
+     "n_act_close_road": 0.375,
+     "n_act_open_shelter": 4.0,
+     "n_act_assisted_evacuation": 0.0,
+     "n_act_full_evacuation": 0.0
+    },
+    "test": {
+     "plan_compliance": 1.0,
+     "return": -1.1318630606057265,
+     "success_rate": 0.7777777777777778,
+     "success": 0.7777777777777778,
+     "success_final_step": 1.0,
+     "harm_ph": 0.01589668186896155,
+     "displaced_ph": 2.664915946841912,
+     "peak_unsafe": 0.011148785293123993,
+     "harm_person_hours": 250.57941182454428,
+     "displaced_person_hours": 42007.07267252604,
+     "peak_unsafe_pop": 175.73831346299914,
+     "mandates_auto": 0.8888888888888888,
+     "first_flood_step": 8.25,
+     "first_evac_step": null,
+     "evac_lead_h": null,
+     "resources_left": 0.0,
+     "n_act_monitor": 17.61111111111111,
+     "n_act_issue_alert": 0.0,
+     "n_act_deploy_sandbags": 2.0,
+     "n_act_close_road": 0.4444444444444444,
+     "n_act_open_shelter": 3.9444444444444446,
+     "n_act_assisted_evacuation": 0.0,
+     "n_act_full_evacuation": 0.0
+    }
+   },
+   {
+    "seed": 3,
+    "tune": {
+     "plan_compliance": 1.0,
+     "return": -0.47516755605970146,
+     "success_rate": 0.8125,
+     "success": 0.8125,
+     "success_final_step": 1.0,
+     "harm_ph": 0.027636726318651248,
+     "displaced_ph": 0.9938270743526254,
+     "peak_unsafe": 0.01602415094345175,
+     "harm_person_hours": 435.63774394989014,
+     "displaced_person_hours": 15665.697143554686,
+     "peak_unsafe_pop": 252.58870697021484,
+     "mandates_auto": 0.75,
+     "first_flood_step": 8.666666666666666,
+     "first_evac_step": null,
+     "evac_lead_h": null,
+     "resources_left": 0.0,
+     "n_act_monitor": 17.5,
+     "n_act_issue_alert": 0.0,
+     "n_act_deploy_sandbags": 2.0,
+     "n_act_close_road": 0.5,
+     "n_act_open_shelter": 4.0,
+     "n_act_assisted_evacuation": 0.0,
+     "n_act_full_evacuation": 0.0
+    },
+    "test": {
+     "plan_compliance": 1.0,
+     "return": -1.1318630606057265,
+     "success_rate": 0.7777777777777778,
+     "success": 0.7777777777777778,
+     "success_final_step": 1.0,
+     "harm_ph": 0.01589668186896155,
+     "displaced_ph": 2.664915946841912,
+     "peak_unsafe": 0.011148785293123993,
+     "harm_person_hours": 250.57941182454428,
+     "displaced_person_hours": 42007.07267252604,
+     "peak_unsafe_pop": 175.73831346299914,
+     "mandates_auto": 0.8888888888888888,
+     "first_flood_step": 8.25,
+     "first_evac_step": null,
+     "evac_lead_h": null,
+     "resources_left": 0.0,
+     "n_act_monitor": 17.61111111111111,
+     "n_act_issue_alert": 0.0,
+     "n_act_deploy_sandbags": 2.0,
+     "n_act_close_road": 0.5,
+     "n_act_open_shelter": 3.888888888888889,
+     "n_act_assisted_evacuation": 0.0,
+     "n_act_full_evacuation": 0.0
+    }
+   },
+   {
+    "seed": 4,
+    "tune": {
+     "plan_compliance": 1.0,
+     "return": -0.4714175560597014,
+     "success_rate": 0.8125,
+     "success": 0.8125,
+     "success_final_step": 1.0,
+     "harm_ph": 0.027636726318651248,
+     "displaced_ph": 0.9938270743526254,
+     "peak_unsafe": 0.01602415094345175,
+     "harm_person_hours": 435.63774394989014,
+     "displaced_person_hours": 15665.697143554686,
+     "peak_unsafe_pop": 252.58870697021484,
+     "mandates_auto": 0.75,
+     "first_flood_step": 8.666666666666666,
+     "first_evac_step": null,
+     "evac_lead_h": null,
+     "resources_left": 0.375,
+     "n_act_monitor": 18.875,
+     "n_act_issue_alert": 0.0,
+     "n_act_deploy_sandbags": 4.625,
+     "n_act_close_road": 0.5,
+     "n_act_open_shelter": 0.0,
+     "n_act_assisted_evacuation": 0.0,
+     "n_act_full_evacuation": 0.0
+    },
+    "test": {
+     "plan_compliance": 1.0,
+     "return": -1.126307505050171,
+     "success_rate": 0.7777777777777778,
+     "success": 0.7777777777777778,
+     "success_final_step": 1.0,
+     "harm_ph": 0.01589668186896155,
+     "displaced_ph": 2.664915946841912,
+     "peak_unsafe": 0.011148785293123993,
+     "harm_person_hours": 250.57941182454428,
+     "displaced_person_hours": 42007.07267252604,
+     "peak_unsafe_pop": 175.73831346299914,
+     "mandates_auto": 0.8888888888888888,
+     "first_flood_step": 8.25,
+     "first_evac_step": null,
+     "evac_lead_h": null,
+     "resources_left": 0.5555555555555556,
+     "n_act_monitor": 19.055555555555557,
+     "n_act_issue_alert": 0.0,
+     "n_act_deploy_sandbags": 4.444444444444445,
+     "n_act_close_road": 0.5,
+     "n_act_open_shelter": 0.0,
+     "n_act_assisted_evacuation": 0.0,
+     "n_act_full_evacuation": 0.0
+    }
+   }
+  ],
+  "nomsg": [
+   {
+    "seed": 0,
+    "tune": {
+     "plan_compliance": 1.0,
+     "return": -0.2783159684208892,
+     "success_rate": 0.75,
+     "success": 0.75,
+     "success_final_step": 1.0,
+     "harm_ph": 0.03580055355036406,
+     "displaced_ph": 0.9938270743526254,
+     "peak_unsafe": 0.020106064559308155,
+     "harm_person_hours": 564.3241605758667,
+     "displaced_person_hours": 15665.697143554686,
+     "peak_unsafe_pop": 316.9319152832031,
+     "mandates_auto": 0.75,
+     "first_flood_step": 8.0,
+     "first_evac_step": null,
+     "evac_lead_h": null,
+     "resources_left": 0.625,
+     "n_act_monitor": 18.875,
+     "n_act_issue_alert": 0.0,
+     "n_act_deploy_sandbags": 2.125,
+     "n_act_close_road": 0.0,
+     "n_act_open_shelter": 3.0,
+     "n_act_assisted_evacuation": 0.0,
+     "n_act_full_evacuation": 0.0
+    },
+    "test": {
+     "plan_compliance": 1.0,
+     "return": -0.6047649742129612,
+     "success_rate": 0.6111111111111112,
+     "success": 0.6111111111111112,
+     "success_final_step": 1.0,
+     "harm_ph": 0.02678178484457863,
+     "displaced_ph": 2.664915946841912,
+     "peak_unsafe": 0.022033888268741073,
+     "harm_person_hours": 422.1613006591797,
+     "displaced_person_hours": 42007.07267252604,
+     "peak_unsafe_pop": 347.3202022976345,
+     "mandates_auto": 0.8888888888888888,
+     "first_flood_step": 8.285714285714286,
+     "first_evac_step": null,
+     "evac_lead_h": null,
+     "resources_left": 0.5,
+     "n_act_monitor": 18.88888888888889,
+     "n_act_issue_alert": 0.0,
+     "n_act_deploy_sandbags": 2.6666666666666665,
+     "n_act_close_road": 0.0,
+     "n_act_open_shelter": 2.4444444444444446,
+     "n_act_assisted_evacuation": 0.0,
+     "n_act_full_evacuation": 0.0
+    }
+   },
+   {
+    "seed": 1,
+    "tune": {
+     "plan_compliance": 1.0,
+     "return": -0.2764021411891764,
+     "success_rate": 0.8125,
+     "success": 0.8125,
+     "success_final_step": 1.0,
+     "harm_ph": 0.027636726318651248,
+     "displaced_ph": 0.9938270743526254,
+     "peak_unsafe": 0.01602415094345175,
+     "harm_person_hours": 435.63774394989014,
+     "displaced_person_hours": 15665.697143554686,
+     "peak_unsafe_pop": 252.58870697021484,
+     "mandates_auto": 0.75,
+     "first_flood_step": 8.666666666666666,
+     "first_evac_step": null,
+     "evac_lead_h": null,
+     "resources_left": 0.0,
+     "n_act_monitor": 18.5,
+     "n_act_issue_alert": 0.0,
+     "n_act_deploy_sandbags": 5.0,
+     "n_act_close_road": 0.5,
+     "n_act_open_shelter": 0.0,
+     "n_act_assisted_evacuation": 0.0,
+     "n_act_full_evacuation": 0.0
+    },
+    "test": {
+     "plan_compliance": 1.0,
+     "return": -0.5988798712373441,
+     "success_rate": 0.7777777777777778,
+     "success": 0.7777777777777778,
+     "success_final_step": 1.0,
+     "harm_ph": 0.01589668186896155,
+     "displaced_ph": 2.664915946841912,
+     "peak_unsafe": 0.011148785293123993,
+     "harm_person_hours": 250.57941182454428,
+     "displaced_person_hours": 42007.07267252604,
+     "peak_unsafe_pop": 175.73831346299914,
+     "mandates_auto": 0.8888888888888888,
+     "first_flood_step": 8.25,
+     "first_evac_step": null,
+     "evac_lead_h": null,
+     "resources_left": 0.0,
+     "n_act_monitor": 18.5,
+     "n_act_issue_alert": 0.0,
+     "n_act_deploy_sandbags": 5.0,
+     "n_act_close_road": 0.5,
+     "n_act_open_shelter": 0.0,
+     "n_act_assisted_evacuation": 0.0,
+     "n_act_full_evacuation": 0.0
+    }
+   },
+   {
+    "seed": 2,
+    "tune": {
+     "plan_compliance": 1.0,
+     "return": -0.2751521411891764,
+     "success_rate": 0.8125,
+     "success": 0.8125,
+     "success_final_step": 1.0,
+     "harm_ph": 0.027636726318651248,
+     "displaced_ph": 0.9938270743526254,
+     "peak_unsafe": 0.01602415094345175,
+     "harm_person_hours": 435.63774394989014,
+     "displaced_person_hours": 15665.697143554686,
+     "peak_unsafe_pop": 252.58870697021484,
+     "mandates_auto": 0.75,
+     "first_flood_step": 8.666666666666666,
+     "first_evac_step": null,
+     "evac_lead_h": null,
+     "resources_left": 0.125,
+     "n_act_monitor": 19.0625,
+     "n_act_issue_alert": 0.0,
+     "n_act_deploy_sandbags": 4.25,
+     "n_act_close_road": 0.0,
+     "n_act_open_shelter": 0.6875,
+     "n_act_assisted_evacuation": 0.0,
+     "n_act_full_evacuation": 0.0
+    },
+    "test": {
+     "plan_compliance": 1.0,
+     "return": -0.5972132045706774,
+     "success_rate": 0.7777777777777778,
+     "success": 0.7777777777777778,
+     "success_final_step": 1.0,
+     "harm_ph": 0.01589668186896155,
+     "displaced_ph": 2.664915946841912,
+     "peak_unsafe": 0.011148785293123993,
+     "harm_person_hours": 250.57941182454428,
+     "displaced_person_hours": 42007.07267252604,
+     "peak_unsafe_pop": 175.73831346299914,
+     "mandates_auto": 0.8888888888888888,
+     "first_flood_step": 8.25,
+     "first_evac_step": null,
+     "evac_lead_h": null,
+     "resources_left": 0.16666666666666666,
+     "n_act_monitor": 19.055555555555557,
+     "n_act_issue_alert": 0.0,
+     "n_act_deploy_sandbags": 4.277777777777778,
+     "n_act_close_road": 0.0,
+     "n_act_open_shelter": 0.6666666666666666,
+     "n_act_assisted_evacuation": 0.0,
+     "n_act_full_evacuation": 0.0
+    }
+   },
+   {
+    "seed": 3,
+    "tune": {
+     "plan_compliance": 1.0,
+     "return": -0.2764021411891764,
+     "success_rate": 0.8125,
+     "success": 0.8125,
+     "success_final_step": 1.0,
+     "harm_ph": 0.027636726318651248,
+     "displaced_ph": 0.9938270743526254,
+     "peak_unsafe": 0.01602415094345175,
+     "harm_person_hours": 435.63774394989014,
+     "displaced_person_hours": 15665.697143554686,
+     "peak_unsafe_pop": 252.58870697021484,
+     "mandates_auto": 0.75,
+     "first_flood_step": 8.666666666666666,
+     "first_evac_step": null,
+     "evac_lead_h": null,
+     "resources_left": 0.0,
+     "n_act_monitor": 19.0,
+     "n_act_issue_alert": 0.0,
+     "n_act_deploy_sandbags": 5.0,
+     "n_act_close_road": 0.0,
+     "n_act_open_shelter": 0.0,
+     "n_act_assisted_evacuation": 0.0,
+     "n_act_full_evacuation": 0.0
+    },
+    "test": {
+     "plan_compliance": 1.0,
+     "return": -0.5988798712373441,
+     "success_rate": 0.7777777777777778,
+     "success": 0.7777777777777778,
+     "success_final_step": 1.0,
+     "harm_ph": 0.01589668186896155,
+     "displaced_ph": 2.664915946841912,
+     "peak_unsafe": 0.011148785293123993,
+     "harm_person_hours": 250.57941182454428,
+     "displaced_person_hours": 42007.07267252604,
+     "peak_unsafe_pop": 175.73831346299914,
+     "mandates_auto": 0.8888888888888888,
+     "first_flood_step": 8.25,
+     "first_evac_step": null,
+     "evac_lead_h": null,
+     "resources_left": 0.0,
+     "n_act_monitor": 19.0,
+     "n_act_issue_alert": 0.0,
+     "n_act_deploy_sandbags": 5.0,
+     "n_act_close_road": 0.0,
+     "n_act_open_shelter": 0.0,
+     "n_act_assisted_evacuation": 0.0,
+     "n_act_full_evacuation": 0.0
+    }
+   },
+   {
+    "seed": 4,
+    "tune": {
+     "plan_compliance": 1.0,
+     "return": -0.2764021411891764,
+     "success_rate": 0.8125,
+     "success": 0.8125,
+     "success_final_step": 1.0,
+     "harm_ph": 0.027636726318651248,
+     "displaced_ph": 0.9938270743526254,
+     "peak_unsafe": 0.01602415094345175,
+     "harm_person_hours": 435.63774394989014,
+     "displaced_person_hours": 15665.697143554686,
+     "peak_unsafe_pop": 252.58870697021484,
+     "mandates_auto": 0.75,
+     "first_flood_step": 8.666666666666666,
+     "first_evac_step": null,
+     "evac_lead_h": null,
+     "resources_left": 0.0,
+     "n_act_monitor": 18.5,
+     "n_act_issue_alert": 0.0,
+     "n_act_deploy_sandbags": 5.0,
+     "n_act_close_road": 0.5,
+     "n_act_open_shelter": 0.0,
+     "n_act_assisted_evacuation": 0.0,
+     "n_act_full_evacuation": 0.0
+    },
+    "test": {
+     "plan_compliance": 1.0,
+     "return": -0.5988798712373441,
+     "success_rate": 0.7777777777777778,
+     "success": 0.7777777777777778,
+     "success_final_step": 1.0,
+     "harm_ph": 0.01589668186896155,
+     "displaced_ph": 2.664915946841912,
+     "peak_unsafe": 0.011148785293123993,
+     "harm_person_hours": 250.57941182454428,
+     "displaced_person_hours": 42007.07267252604,
+     "peak_unsafe_pop": 175.73831346299914,
+     "mandates_auto": 0.8888888888888888,
+     "first_flood_step": 8.25,
+     "first_evac_step": null,
+     "evac_lead_h": null,
+     "resources_left": 0.0,
+     "n_act_monitor": 18.5,
+     "n_act_issue_alert": 0.0,
+     "n_act_deploy_sandbags": 5.0,
+     "n_act_close_road": 0.5,
+     "n_act_open_shelter": 0.0,
+     "n_act_assisted_evacuation": 0.0,
+     "n_act_full_evacuation": 0.0
+    }
+   }
+  ],
+  "default__tune_mean": {
+   "plan_compliance": 1.0,
+   "return": -0.27083335373985307,
+   "success_rate": 0.8,
+   "success": 0.8,
+   "success_final_step": 1.0,
+   "harm_ph": 0.02926949176499381,
+   "displaced_ph": 0.9921943098742958,
+   "peak_unsafe": 0.016840533666623032,
+   "harm_person_hours": 461.3750272750855,
+   "displaced_person_hours": 15639.95987548828,
+   "peak_unsafe_pop": 265.4573486328125,
+   "mandates_auto": 0.75,
+   "first_flood_step": 8.483333333333333,
+   "first_evac_step": 7.0,
+   "resources_left": 0.6875,
+   "n_act_monitor": 19.2875,
+   "n_act_issue_alert": 0.0,
+   "n_act_deploy_sandbags": 3.675,
+   "n_act_close_road": 0.225,
+   "n_act_open_shelter": 0.8,
+   "n_act_assisted_evacuation": 0.0,
+   "n_act_full_evacuation": 0.0125
+  },
+  "default__tune_std": {
+   "plan_compliance": 0.0,
+   "return": 0.010827780950467708,
+   "success_rate": 0.025,
+   "success": 0.025,
+   "success_final_step": 0.0,
+   "harm_ph": 0.003265530892685124,
+   "displaced_ph": 0.003265528956659214,
+   "peak_unsafe": 0.0016327654463425614,
+   "harm_person_hours": 51.47456665039063,
+   "displaced_person_hours": 51.47453613281177,
+   "peak_unsafe_pop": 25.737283325195314,
+   "mandates_auto": 0.0,
+   "first_flood_step": 0.3666666666666665,
+   "first_evac_step": 0.0,
+   "resources_left": 1.3439680055715613,
+   "n_act_monitor": 1.6791925142758348,
+   "n_act_issue_alert": 0.0,
+   "n_act_deploy_sandbags": 1.6073075312459655,
+   "n_act_close_road": 0.16583123951777,
+   "n_act_open_shelter": 1.6000000000000003,
+   "n_act_assisted_evacuation": 0.0,
+   "n_act_full_evacuation": 0.025
+  },
+  "default__test_mean": {
+   "plan_compliance": 1.0,
+   "return": -0.5932722114357186,
+   "success_rate": 0.7666666666666667,
+   "success": 0.7666666666666667,
+   "success_final_step": 1.0,
+   "harm_ph": 0.016622355400669357,
+   "displaced_ph": 2.664915946841912,
+   "peak_unsafe": 0.0118744588248318,
+   "harm_person_hours": 262.01820441352,
+   "displaced_person_hours": 42007.07267252604,
+   "peak_unsafe_pop": 187.17710605197482,
+   "mandates_auto": 0.888888888888889,
+   "first_flood_step": 8.24,
+   "first_evac_step": 8.0,
+   "evac_lead_h": -1.0,
+   "resources_left": 0.6333333333333333,
+   "n_act_monitor": 19.244444444444447,
+   "n_act_issue_alert": 0.0,
+   "n_act_deploy_sandbags": 3.677777777777777,
+   "n_act_close_road": 0.2777777777777778,
+   "n_act_open_shelter": 0.7666666666666667,
+   "n_act_assisted_evacuation": 0.0,
+   "n_act_full_evacuation": 0.03333333333333333
+  },
+  "default__test_std": {
+   "plan_compliance": 0.0,
+   "return": 0.010662659046767105,
+   "success_rate": 0.022222222222222233,
+   "success": 0.022222222222222233,
+   "success_final_step": 0.0,
+   "harm_ph": 0.0014513470634156089,
+   "displaced_ph": 0.0,
+   "peak_unsafe": 0.001451347063415611,
+   "harm_person_hours": 22.877585177951378,
+   "displaced_person_hours": 0.0,
+   "peak_unsafe_pop": 22.877585177951378,
+   "mandates_auto": 1.1102230246251565e-16,
+   "first_flood_step": 0.020000000000000285,
+   "first_evac_step": 0.0,
+   "evac_lead_h": 0.0,
+   "resources_left": 1.2113659263027863,
+   "n_act_monitor": 1.6385027793765539,
+   "n_act_issue_alert": 0.0,
+   "n_act_deploy_sandbags": 1.5859724594000075,
+   "n_act_close_road": 0.20786985482077452,
+   "n_act_open_shelter": 1.5333333333333334,
+   "n_act_assisted_evacuation": 0.0,
+   "n_act_full_evacuation": 0.06666666666666667
+  },
+  "wd0.1__tune_mean": {
+   "plan_compliance": 1.0,
+   "return": -0.1836404498772614,
+   "success_rate": 0.7,
+   "success": 0.7,
+   "success_final_step": 1.0,
+   "harm_ph": 0.04396438078207686,
+   "displaced_ph": 0.993010690951845,
+   "peak_unsafe": 0.023371595451993278,
+   "harm_person_hours": 693.0105772018433,
+   "displaced_person_hours": 15652.828491210938,
+   "peak_unsafe_pop": 368.40648193359374,
+   "mandates_auto": 0.75,
+   "first_flood_step": 7.866666666666665,
+   "resources_left": 0.9625,
+   "n_act_monitor": 19.5125,
+   "n_act_issue_alert": 0.0,
+   "n_act_deploy_sandbags": 2.75,
+   "n_act_close_road": 0.1375,
+   "n_act_open_shelter": 1.6,
+   "n_act_assisted_evacuation": 0.0,
+   "n_act_full_evacuation": 0.0
+  },
+  "wd0.1__tune_std": {
+   "plan_compliance": 0.0,
+   "return": 0.015268293465129775,
+   "success_rate": 0.15,
+   "success": 0.15,
+   "success_final_step": 0.0,
+   "harm_ph": 0.017124588471105658,
+   "displaced_ph": 0.001632766801560681,
+   "peak_unsafe": 0.009796592678055372,
+   "harm_person_hours": 269.9349047932694,
+   "displaced_person_hours": 25.73730468749927,
+   "peak_unsafe_pop": 154.42369995117187,
+   "mandates_auto": 0.0,
+   "first_flood_step": 0.6863753427324665,
+   "resources_left": 0.8870597499605086,
+   "n_act_monitor": 0.9374166629626337,
+   "n_act_issue_alert": 0.0,
+   "n_act_deploy_sandbags": 1.7338540884399702,
+   "n_act_close_road": 0.19525624189766638,
+   "n_act_open_shelter": 1.6926310879810758,
+   "n_act_assisted_evacuation": 0.0,
+   "n_act_full_evacuation": 0.0
+  },
+  "wd0.1__test_mean": {
+   "plan_compliance": 1.0,
+   "return": -0.3401513352130442,
+   "success_rate": 0.6222222222222222,
+   "success": 0.6222222222222222,
+   "success_final_step": 1.0,
+   "harm_ph": 0.03331284662994888,
+   "displaced_ph": 2.6583848858309524,
+   "peak_unsafe": 0.02298933768972202,
+   "harm_person_hours": 525.1104339599609,
+   "displaced_person_hours": 41904.12355143229,
+   "peak_unsafe_pop": 362.3809524536133,
+   "mandates_auto": 0.888888888888889,
+   "first_flood_step": 8.007272727272726,
+   "resources_left": 0.9,
+   "n_act_monitor": 19.444444444444443,
+   "n_act_issue_alert": 0.0,
+   "n_act_deploy_sandbags": 2.7888888888888888,
+   "n_act_close_road": 0.1222222222222222,
+   "n_act_open_shelter": 1.6444444444444444,
+   "n_act_assisted_evacuation": 0.0,
+   "n_act_full_evacuation": 0.0
+  },
+  "wd0.1__test_std": {
+   "plan_compliance": 0.0,
+   "return": 0.017701091827457043,
+   "success_rate": 0.16996731711975951,
+   "success": 0.16996731711975951,
+   "success_final_step": 0.0,
+   "harm_ph": 0.01992631336360152,
+   "displaced_ph": 0.008708081347946317,
+   "peak_unsafe": 0.013244638819009603,
+   "harm_person_hours": 314.09849700974115,
+   "displaced_person_hours": 137.26549479166533,
+   "peak_unsafe_pop": 208.77525463826598,
+   "mandates_auto": 1.1102230246251565e-16,
+   "first_flood_step": 0.27819667221185795,
+   "resources_left": 0.8559162298920336,
+   "n_act_monitor": 0.8971835216971715,
+   "n_act_issue_alert": 0.0,
+   "n_act_deploy_sandbags": 1.7023585672113926,
+   "n_act_close_road": 0.17356110390903673,
+   "n_act_open_shelter": 1.7258384972292509,
+   "n_act_assisted_evacuation": 0.0,
+   "n_act_full_evacuation": 0.0
+  },
+  "wd0.4__tune_mean": {
+   "plan_compliance": 1.0,
+   "return": -0.47441755605970143,
+   "success_rate": 0.8125,
+   "success": 0.8125,
+   "success_final_step": 1.0,
+   "harm_ph": 0.02763672631865125,
+   "displaced_ph": 0.9938270743526253,
+   "peak_unsafe": 0.01602415094345175,
+   "harm_person_hours": 435.63774394989014,
+   "displaced_person_hours": 15665.697143554684,
+   "peak_unsafe_pop": 252.58870697021484,
+   "mandates_auto": 0.75,
+   "first_flood_step": 8.666666666666666,
+   "resources_left": 0.075,
+   "n_act_monitor": 18.2,
+   "n_act_issue_alert": 0.0,
+   "n_act_deploy_sandbags": 3.15,
+   "n_act_close_road": 0.375,
+   "n_act_open_shelter": 2.275,
+   "n_act_assisted_evacuation": 0.0,
+   "n_act_full_evacuation": 0.0
+  },
+  "wd0.4__tune_std": {
+   "plan_compliance": 0.0,
+   "return": 0.0015000000000000124,
+   "success_rate": 0.0,
+   "success": 0.0,
+   "success_final_step": 0.0,
+   "harm_ph": 3.469446951953614e-18,
+   "displaced_ph": 1.1102230246251565e-16,
+   "peak_unsafe": 0.0,
+   "harm_person_hours": 0.0,
+   "displaced_person_hours": 1.8189894035458565e-12,
+   "peak_unsafe_pop": 0.0,
+   "mandates_auto": 0.0,
+   "first_flood_step": 0.0,
+   "resources_left": 0.15,
+   "n_act_monitor": 0.5396758286230725,
+   "n_act_issue_alert": 0.0,
+   "n_act_deploy_sandbags": 1.176329035601859,
+   "n_act_close_road": 0.19364916731037085,
+   "n_act_open_shelter": 1.7109938632268673,
+   "n_act_assisted_evacuation": 0.0,
+   "n_act_full_evacuation": 0.0
+  },
+  "wd0.4__test_mean": {
+   "plan_compliance": 1.0,
+   "return": -1.1307519494946154,
+   "success_rate": 0.7777777777777778,
+   "success": 0.7777777777777778,
+   "success_final_step": 1.0,
+   "harm_ph": 0.01589668186896155,
+   "displaced_ph": 2.664915946841912,
+   "peak_unsafe": 0.011148785293123993,
+   "harm_person_hours": 250.57941182454428,
+   "displaced_person_hours": 42007.07267252604,
+   "peak_unsafe_pop": 175.73831346299914,
+   "mandates_auto": 0.888888888888889,
+   "first_flood_step": 8.25,
+   "resources_left": 0.11111111111111112,
+   "n_act_monitor": 18.27777777777778,
+   "n_act_issue_alert": 0.0,
+   "n_act_deploy_sandbags": 3.188888888888889,
+   "n_act_close_road": 0.3888888888888889,
+   "n_act_open_shelter": 2.144444444444445,
+   "n_act_assisted_evacuation": 0.0,
+   "n_act_full_evacuation": 0.0
+  },
+  "wd0.4__test_std": {
+   "plan_compliance": 0.0,
+   "return": 0.0022222222222222144,
+   "success_rate": 0.0,
+   "success": 0.0,
+   "success_final_step": 0.0,
+   "harm_ph": 0.0,
+   "displaced_ph": 0.0,
+   "peak_unsafe": 0.0,
+   "harm_person_hours": 0.0,
+   "displaced_person_hours": 0.0,
+   "peak_unsafe_pop": 0.0,
+   "mandates_auto": 1.1102230246251565e-16,
+   "first_flood_step": 0.0,
+   "resources_left": 0.22222222222222224,
+   "n_act_monitor": 0.5752079602464355,
+   "n_act_issue_alert": 0.0,
+   "n_act_deploy_sandbags": 1.0952196915868095,
+   "n_act_close_road": 0.19563129846287786,
+   "n_act_open_shelter": 1.639632599617486,
+   "n_act_assisted_evacuation": 0.0,
+   "n_act_full_evacuation": 0.0
+  },
+  "nomsg__tune_mean": {
+   "plan_compliance": 1.0,
+   "return": -0.27653490663551894,
+   "success_rate": 0.8,
+   "success": 0.8,
+   "success_final_step": 1.0,
+   "harm_ph": 0.02926949176499381,
+   "displaced_ph": 0.9938270743526253,
+   "peak_unsafe": 0.016840533666623032,
+   "harm_person_hours": 461.3750272750855,
+   "displaced_person_hours": 15665.697143554684,
+   "peak_unsafe_pop": 265.4573486328125,
+   "mandates_auto": 0.75,
+   "first_flood_step": 8.533333333333331,
+   "resources_left": 0.15,
+   "n_act_monitor": 18.7875,
+   "n_act_issue_alert": 0.0,
+   "n_act_deploy_sandbags": 4.275,
+   "n_act_close_road": 0.2,
+   "n_act_open_shelter": 0.7375,
+   "n_act_assisted_evacuation": 0.0,
+   "n_act_full_evacuation": 0.0
+  },
+  "nomsg__tune_std": {
+   "plan_compliance": 0.0,
+   "return": 0.001013617418371714,
+   "success_rate": 0.024999999999999998,
+   "success": 0.024999999999999998,
+   "success_final_step": 0.0,
+   "harm_ph": 0.003265530892685124,
+   "displaced_ph": 1.1102230246251565e-16,
+   "peak_unsafe": 0.0016327654463425616,
+   "harm_person_hours": 51.474566650390635,
+   "displaced_person_hours": 1.8189894035458565e-12,
+   "peak_unsafe_pop": 25.737283325195317,
+   "mandates_auto": 0.0,
+   "first_flood_step": 0.26666666666666644,
+   "resources_left": 0.24238399287081647,
+   "n_act_monitor": 0.24238399287081647,
+   "n_act_issue_alert": 0.0,
+   "n_act_deploy_sandbags": 1.1135528725660044,
+   "n_act_close_road": 0.24494897427831783,
+   "n_act_open_shelter": 1.1621639299169462,
+   "n_act_assisted_evacuation": 0.0,
+   "n_act_full_evacuation": 0.0
+  },
+  "nomsg__test_mean": {
+   "plan_compliance": 1.0,
+   "return": -0.5997235584991343,
+   "success_rate": 0.7444444444444444,
+   "success": 0.7444444444444444,
+   "success_final_step": 1.0,
+   "harm_ph": 0.01807370246408497,
+   "displaced_ph": 2.664915946841912,
+   "peak_unsafe": 0.013325805888247408,
+   "harm_person_hours": 284.8957895914713,
+   "displaced_person_hours": 42007.07267252604,
+   "peak_unsafe_pop": 210.05469122992622,
+   "mandates_auto": 0.888888888888889,
+   "first_flood_step": 8.257142857142856,
+   "resources_left": 0.13333333333333333,
+   "n_act_monitor": 18.788888888888888,
+   "n_act_issue_alert": 0.0,
+   "n_act_deploy_sandbags": 4.388888888888888,
+   "n_act_close_road": 0.2,
+   "n_act_open_shelter": 0.6222222222222222,
+   "n_act_assisted_evacuation": 0.0,
+   "n_act_full_evacuation": 0.0
+  },
+  "nomsg__test_std": {
+   "plan_compliance": 0.0,
+   "return": 0.002602044343698261,
+   "success_rate": 0.06666666666666665,
+   "success": 0.06666666666666665,
+   "success_final_step": 0.0,
+   "harm_ph": 0.004354041190246831,
+   "displaced_ph": 0.0,
+   "peak_unsafe": 0.004354041190246832,
+   "harm_person_hours": 68.63275553385417,
+   "displaced_person_hours": 0.0,
+   "peak_unsafe_pop": 68.63275553385417,
+   "mandates_auto": 1.1102230246251565e-16,
+   "first_flood_step": 0.014285714285714589,
+   "resources_left": 0.19436506316151003,
+   "n_act_monitor": 0.24190601174530307,
+   "n_act_issue_alert": 0.0,
+   "n_act_deploy_sandbags": 0.9054021683317051,
+   "n_act_close_road": 0.24494897427831783,
+   "n_act_open_shelter": 0.9469900334516674,
+   "n_act_assisted_evacuation": 0.0,
+   "n_act_full_evacuation": 0.0
+  }
+ },
+ "stats": {
+  "default": {
+   "tune": {
+    "plan_compliance": {
+     "mean": 1.0,
+     "std": 0.0,
+     "n": 5
+    },
+    "return": {
+     "mean": -0.27083335373985307,
+     "std": 0.010827780950467708,
+     "n": 5
+    },
+    "success_rate": {
+     "mean": 0.8,
+     "std": 0.025,
+     "n": 5
+    },
+    "success": {
+     "mean": 0.8,
+     "std": 0.025,
+     "n": 5
+    },
+    "success_final_step": {
+     "mean": 1.0,
+     "std": 0.0,
+     "n": 5
+    },
+    "harm_ph": {
+     "mean": 0.02926949176499381,
+     "std": 0.003265530892685124,
+     "n": 5
+    },
+    "displaced_ph": {
+     "mean": 0.9921943098742958,
+     "std": 0.003265528956659214,
+     "n": 5
+    },
+    "peak_unsafe": {
+     "mean": 0.016840533666623032,
+     "std": 0.0016327654463425614,
+     "n": 5
+    },
+    "harm_person_hours": {
+     "mean": 461.3750272750855,
+     "std": 51.47456665039063,
+     "n": 5
+    },
+    "displaced_person_hours": {
+     "mean": 15639.95987548828,
+     "std": 51.47453613281177,
+     "n": 5
+    },
+    "peak_unsafe_pop": {
+     "mean": 265.4573486328125,
+     "std": 25.737283325195314,
+     "n": 5
+    },
+    "mandates_auto": {
+     "mean": 0.75,
+     "std": 0.0,
+     "n": 5
+    },
+    "first_flood_step": {
+     "mean": 8.483333333333333,
+     "std": 0.3666666666666665,
+     "n": 5
+    },
+    "first_evac_step": {
+     "mean": 7.0,
+     "std": 0.0,
+     "n": 1
+    },
+    "evac_lead_h": {
+     "mean": null,
+     "std": null,
+     "n": 0
+    },
+    "resources_left": {
+     "mean": 0.6875,
+     "std": 1.3439680055715613,
+     "n": 5
+    },
+    "n_act_monitor": {
+     "mean": 19.2875,
+     "std": 1.6791925142758348,
+     "n": 5
+    },
+    "n_act_issue_alert": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 5
+    },
+    "n_act_deploy_sandbags": {
+     "mean": 3.675,
+     "std": 1.6073075312459655,
+     "n": 5
+    },
+    "n_act_close_road": {
+     "mean": 0.225,
+     "std": 0.16583123951777,
+     "n": 5
+    },
+    "n_act_open_shelter": {
+     "mean": 0.8,
+     "std": 1.6000000000000003,
+     "n": 5
+    },
+    "n_act_assisted_evacuation": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 5
+    },
+    "n_act_full_evacuation": {
+     "mean": 0.0125,
+     "std": 0.025,
+     "n": 5
+    }
+   },
+   "test": {
+    "plan_compliance": {
+     "mean": 1.0,
+     "std": 0.0,
+     "n": 5
+    },
+    "return": {
+     "mean": -0.5932722114357186,
+     "std": 0.010662659046767105,
+     "n": 5
+    },
+    "success_rate": {
+     "mean": 0.7666666666666667,
+     "std": 0.022222222222222233,
+     "n": 5
+    },
+    "success": {
+     "mean": 0.7666666666666667,
+     "std": 0.022222222222222233,
+     "n": 5
+    },
+    "success_final_step": {
+     "mean": 1.0,
+     "std": 0.0,
+     "n": 5
+    },
+    "harm_ph": {
+     "mean": 0.016622355400669357,
+     "std": 0.0014513470634156089,
+     "n": 5
+    },
+    "displaced_ph": {
+     "mean": 2.664915946841912,
+     "std": 0.0,
+     "n": 5
+    },
+    "peak_unsafe": {
+     "mean": 0.0118744588248318,
+     "std": 0.001451347063415611,
+     "n": 5
+    },
+    "harm_person_hours": {
+     "mean": 262.01820441352,
+     "std": 22.877585177951378,
+     "n": 5
+    },
+    "displaced_person_hours": {
+     "mean": 42007.07267252604,
+     "std": 0.0,
+     "n": 5
+    },
+    "peak_unsafe_pop": {
+     "mean": 187.17710605197482,
+     "std": 22.877585177951378,
+     "n": 5
+    },
+    "mandates_auto": {
+     "mean": 0.888888888888889,
+     "std": 1.1102230246251565e-16,
+     "n": 5
+    },
+    "first_flood_step": {
+     "mean": 8.24,
+     "std": 0.020000000000000285,
+     "n": 5
+    },
+    "first_evac_step": {
+     "mean": 8.0,
+     "std": 0.0,
+     "n": 1
+    },
+    "evac_lead_h": {
+     "mean": -1.0,
+     "std": 0.0,
+     "n": 1
+    },
+    "resources_left": {
+     "mean": 0.6333333333333333,
+     "std": 1.2113659263027863,
+     "n": 5
+    },
+    "n_act_monitor": {
+     "mean": 19.244444444444447,
+     "std": 1.6385027793765539,
+     "n": 5
+    },
+    "n_act_issue_alert": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 5
+    },
+    "n_act_deploy_sandbags": {
+     "mean": 3.677777777777777,
+     "std": 1.5859724594000075,
+     "n": 5
+    },
+    "n_act_close_road": {
+     "mean": 0.2777777777777778,
+     "std": 0.20786985482077452,
+     "n": 5
+    },
+    "n_act_open_shelter": {
+     "mean": 0.7666666666666667,
+     "std": 1.5333333333333334,
+     "n": 5
+    },
+    "n_act_assisted_evacuation": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 5
+    },
+    "n_act_full_evacuation": {
+     "mean": 0.03333333333333333,
+     "std": 0.06666666666666667,
+     "n": 5
+    }
+   }
+  },
+  "wd0.1": {
+   "tune": {
+    "plan_compliance": {
+     "mean": 1.0,
+     "std": 0.0,
+     "n": 5
+    },
+    "return": {
+     "mean": -0.1836404498772614,
+     "std": 0.015268293465129775,
+     "n": 5
+    },
+    "success_rate": {
+     "mean": 0.7,
+     "std": 0.15,
+     "n": 5
+    },
+    "success": {
+     "mean": 0.7,
+     "std": 0.15,
+     "n": 5
+    },
+    "success_final_step": {
+     "mean": 1.0,
+     "std": 0.0,
+     "n": 5
+    },
+    "harm_ph": {
+     "mean": 0.04396438078207686,
+     "std": 0.017124588471105658,
+     "n": 5
+    },
+    "displaced_ph": {
+     "mean": 0.993010690951845,
+     "std": 0.001632766801560681,
+     "n": 5
+    },
+    "peak_unsafe": {
+     "mean": 0.023371595451993278,
+     "std": 0.009796592678055372,
+     "n": 5
+    },
+    "harm_person_hours": {
+     "mean": 693.0105772018433,
+     "std": 269.9349047932694,
+     "n": 5
+    },
+    "displaced_person_hours": {
+     "mean": 15652.828491210938,
+     "std": 25.73730468749927,
+     "n": 5
+    },
+    "peak_unsafe_pop": {
+     "mean": 368.40648193359374,
+     "std": 154.42369995117187,
+     "n": 5
+    },
+    "mandates_auto": {
+     "mean": 0.75,
+     "std": 0.0,
+     "n": 5
+    },
+    "first_flood_step": {
+     "mean": 7.866666666666665,
+     "std": 0.6863753427324665,
+     "n": 5
+    },
+    "first_evac_step": {
+     "mean": null,
+     "std": null,
+     "n": 0
+    },
+    "evac_lead_h": {
+     "mean": null,
+     "std": null,
+     "n": 0
+    },
+    "resources_left": {
+     "mean": 0.9625,
+     "std": 0.8870597499605086,
+     "n": 5
+    },
+    "n_act_monitor": {
+     "mean": 19.5125,
+     "std": 0.9374166629626337,
+     "n": 5
+    },
+    "n_act_issue_alert": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 5
+    },
+    "n_act_deploy_sandbags": {
+     "mean": 2.75,
+     "std": 1.7338540884399702,
+     "n": 5
+    },
+    "n_act_close_road": {
+     "mean": 0.1375,
+     "std": 0.19525624189766638,
+     "n": 5
+    },
+    "n_act_open_shelter": {
+     "mean": 1.6,
+     "std": 1.6926310879810758,
+     "n": 5
+    },
+    "n_act_assisted_evacuation": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 5
+    },
+    "n_act_full_evacuation": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 5
+    }
+   },
+   "test": {
+    "plan_compliance": {
+     "mean": 1.0,
+     "std": 0.0,
+     "n": 5
+    },
+    "return": {
+     "mean": -0.3401513352130442,
+     "std": 0.017701091827457043,
+     "n": 5
+    },
+    "success_rate": {
+     "mean": 0.6222222222222222,
+     "std": 0.16996731711975951,
+     "n": 5
+    },
+    "success": {
+     "mean": 0.6222222222222222,
+     "std": 0.16996731711975951,
+     "n": 5
+    },
+    "success_final_step": {
+     "mean": 1.0,
+     "std": 0.0,
+     "n": 5
+    },
+    "harm_ph": {
+     "mean": 0.03331284662994888,
+     "std": 0.01992631336360152,
+     "n": 5
+    },
+    "displaced_ph": {
+     "mean": 2.6583848858309524,
+     "std": 0.008708081347946317,
+     "n": 5
+    },
+    "peak_unsafe": {
+     "mean": 0.02298933768972202,
+     "std": 0.013244638819009603,
+     "n": 5
+    },
+    "harm_person_hours": {
+     "mean": 525.1104339599609,
+     "std": 314.09849700974115,
+     "n": 5
+    },
+    "displaced_person_hours": {
+     "mean": 41904.12355143229,
+     "std": 137.26549479166533,
+     "n": 5
+    },
+    "peak_unsafe_pop": {
+     "mean": 362.3809524536133,
+     "std": 208.77525463826598,
+     "n": 5
+    },
+    "mandates_auto": {
+     "mean": 0.888888888888889,
+     "std": 1.1102230246251565e-16,
+     "n": 5
+    },
+    "first_flood_step": {
+     "mean": 8.007272727272726,
+     "std": 0.27819667221185795,
+     "n": 5
+    },
+    "first_evac_step": {
+     "mean": null,
+     "std": null,
+     "n": 0
+    },
+    "evac_lead_h": {
+     "mean": null,
+     "std": null,
+     "n": 0
+    },
+    "resources_left": {
+     "mean": 0.9,
+     "std": 0.8559162298920336,
+     "n": 5
+    },
+    "n_act_monitor": {
+     "mean": 19.444444444444443,
+     "std": 0.8971835216971715,
+     "n": 5
+    },
+    "n_act_issue_alert": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 5
+    },
+    "n_act_deploy_sandbags": {
+     "mean": 2.7888888888888888,
+     "std": 1.7023585672113926,
+     "n": 5
+    },
+    "n_act_close_road": {
+     "mean": 0.1222222222222222,
+     "std": 0.17356110390903673,
+     "n": 5
+    },
+    "n_act_open_shelter": {
+     "mean": 1.6444444444444444,
+     "std": 1.7258384972292509,
+     "n": 5
+    },
+    "n_act_assisted_evacuation": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 5
+    },
+    "n_act_full_evacuation": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 5
+    }
+   }
+  },
+  "wd0.4": {
+   "tune": {
+    "plan_compliance": {
+     "mean": 1.0,
+     "std": 0.0,
+     "n": 5
+    },
+    "return": {
+     "mean": -0.47441755605970143,
+     "std": 0.0015000000000000124,
+     "n": 5
+    },
+    "success_rate": {
+     "mean": 0.8125,
+     "std": 0.0,
+     "n": 5
+    },
+    "success": {
+     "mean": 0.8125,
+     "std": 0.0,
+     "n": 5
+    },
+    "success_final_step": {
+     "mean": 1.0,
+     "std": 0.0,
+     "n": 5
+    },
+    "harm_ph": {
+     "mean": 0.02763672631865125,
+     "std": 3.469446951953614e-18,
+     "n": 5
+    },
+    "displaced_ph": {
+     "mean": 0.9938270743526253,
+     "std": 1.1102230246251565e-16,
+     "n": 5
+    },
+    "peak_unsafe": {
+     "mean": 0.01602415094345175,
+     "std": 0.0,
+     "n": 5
+    },
+    "harm_person_hours": {
+     "mean": 435.63774394989014,
+     "std": 0.0,
+     "n": 5
+    },
+    "displaced_person_hours": {
+     "mean": 15665.697143554684,
+     "std": 1.8189894035458565e-12,
+     "n": 5
+    },
+    "peak_unsafe_pop": {
+     "mean": 252.58870697021484,
+     "std": 0.0,
+     "n": 5
+    },
+    "mandates_auto": {
+     "mean": 0.75,
+     "std": 0.0,
+     "n": 5
+    },
+    "first_flood_step": {
+     "mean": 8.666666666666666,
+     "std": 0.0,
+     "n": 5
+    },
+    "first_evac_step": {
+     "mean": null,
+     "std": null,
+     "n": 0
+    },
+    "evac_lead_h": {
+     "mean": null,
+     "std": null,
+     "n": 0
+    },
+    "resources_left": {
+     "mean": 0.075,
+     "std": 0.15,
+     "n": 5
+    },
+    "n_act_monitor": {
+     "mean": 18.2,
+     "std": 0.5396758286230725,
+     "n": 5
+    },
+    "n_act_issue_alert": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 5
+    },
+    "n_act_deploy_sandbags": {
+     "mean": 3.15,
+     "std": 1.176329035601859,
+     "n": 5
+    },
+    "n_act_close_road": {
+     "mean": 0.375,
+     "std": 0.19364916731037085,
+     "n": 5
+    },
+    "n_act_open_shelter": {
+     "mean": 2.275,
+     "std": 1.7109938632268673,
+     "n": 5
+    },
+    "n_act_assisted_evacuation": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 5
+    },
+    "n_act_full_evacuation": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 5
+    }
+   },
+   "test": {
+    "plan_compliance": {
+     "mean": 1.0,
+     "std": 0.0,
+     "n": 5
+    },
+    "return": {
+     "mean": -1.1307519494946154,
+     "std": 0.0022222222222222144,
+     "n": 5
+    },
+    "success_rate": {
+     "mean": 0.7777777777777778,
+     "std": 0.0,
+     "n": 5
+    },
+    "success": {
+     "mean": 0.7777777777777778,
+     "std": 0.0,
+     "n": 5
+    },
+    "success_final_step": {
+     "mean": 1.0,
+     "std": 0.0,
+     "n": 5
+    },
+    "harm_ph": {
+     "mean": 0.01589668186896155,
+     "std": 0.0,
+     "n": 5
+    },
+    "displaced_ph": {
+     "mean": 2.664915946841912,
+     "std": 0.0,
+     "n": 5
+    },
+    "peak_unsafe": {
+     "mean": 0.011148785293123993,
+     "std": 0.0,
+     "n": 5
+    },
+    "harm_person_hours": {
+     "mean": 250.57941182454428,
+     "std": 0.0,
+     "n": 5
+    },
+    "displaced_person_hours": {
+     "mean": 42007.07267252604,
+     "std": 0.0,
+     "n": 5
+    },
+    "peak_unsafe_pop": {
+     "mean": 175.73831346299914,
+     "std": 0.0,
+     "n": 5
+    },
+    "mandates_auto": {
+     "mean": 0.888888888888889,
+     "std": 1.1102230246251565e-16,
+     "n": 5
+    },
+    "first_flood_step": {
+     "mean": 8.25,
+     "std": 0.0,
+     "n": 5
+    },
+    "first_evac_step": {
+     "mean": null,
+     "std": null,
+     "n": 0
+    },
+    "evac_lead_h": {
+     "mean": null,
+     "std": null,
+     "n": 0
+    },
+    "resources_left": {
+     "mean": 0.11111111111111112,
+     "std": 0.22222222222222224,
+     "n": 5
+    },
+    "n_act_monitor": {
+     "mean": 18.27777777777778,
+     "std": 0.5752079602464355,
+     "n": 5
+    },
+    "n_act_issue_alert": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 5
+    },
+    "n_act_deploy_sandbags": {
+     "mean": 3.188888888888889,
+     "std": 1.0952196915868095,
+     "n": 5
+    },
+    "n_act_close_road": {
+     "mean": 0.3888888888888889,
+     "std": 0.19563129846287786,
+     "n": 5
+    },
+    "n_act_open_shelter": {
+     "mean": 2.144444444444445,
+     "std": 1.639632599617486,
+     "n": 5
+    },
+    "n_act_assisted_evacuation": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 5
+    },
+    "n_act_full_evacuation": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 5
+    }
+   }
+  },
+  "nomsg": {
+   "tune": {
+    "plan_compliance": {
+     "mean": 1.0,
+     "std": 0.0,
+     "n": 5
+    },
+    "return": {
+     "mean": -0.27653490663551894,
+     "std": 0.001013617418371714,
+     "n": 5
+    },
+    "success_rate": {
+     "mean": 0.8,
+     "std": 0.024999999999999998,
+     "n": 5
+    },
+    "success": {
+     "mean": 0.8,
+     "std": 0.024999999999999998,
+     "n": 5
+    },
+    "success_final_step": {
+     "mean": 1.0,
+     "std": 0.0,
+     "n": 5
+    },
+    "harm_ph": {
+     "mean": 0.02926949176499381,
+     "std": 0.003265530892685124,
+     "n": 5
+    },
+    "displaced_ph": {
+     "mean": 0.9938270743526253,
+     "std": 1.1102230246251565e-16,
+     "n": 5
+    },
+    "peak_unsafe": {
+     "mean": 0.016840533666623032,
+     "std": 0.0016327654463425616,
+     "n": 5
+    },
+    "harm_person_hours": {
+     "mean": 461.3750272750855,
+     "std": 51.474566650390635,
+     "n": 5
+    },
+    "displaced_person_hours": {
+     "mean": 15665.697143554684,
+     "std": 1.8189894035458565e-12,
+     "n": 5
+    },
+    "peak_unsafe_pop": {
+     "mean": 265.4573486328125,
+     "std": 25.737283325195317,
+     "n": 5
+    },
+    "mandates_auto": {
+     "mean": 0.75,
+     "std": 0.0,
+     "n": 5
+    },
+    "first_flood_step": {
+     "mean": 8.533333333333331,
+     "std": 0.26666666666666644,
+     "n": 5
+    },
+    "first_evac_step": {
+     "mean": null,
+     "std": null,
+     "n": 0
+    },
+    "evac_lead_h": {
+     "mean": null,
+     "std": null,
+     "n": 0
+    },
+    "resources_left": {
+     "mean": 0.15,
+     "std": 0.24238399287081647,
+     "n": 5
+    },
+    "n_act_monitor": {
+     "mean": 18.7875,
+     "std": 0.24238399287081647,
+     "n": 5
+    },
+    "n_act_issue_alert": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 5
+    },
+    "n_act_deploy_sandbags": {
+     "mean": 4.275,
+     "std": 1.1135528725660044,
+     "n": 5
+    },
+    "n_act_close_road": {
+     "mean": 0.2,
+     "std": 0.24494897427831783,
+     "n": 5
+    },
+    "n_act_open_shelter": {
+     "mean": 0.7375,
+     "std": 1.1621639299169462,
+     "n": 5
+    },
+    "n_act_assisted_evacuation": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 5
+    },
+    "n_act_full_evacuation": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 5
+    }
+   },
+   "test": {
+    "plan_compliance": {
+     "mean": 1.0,
+     "std": 0.0,
+     "n": 5
+    },
+    "return": {
+     "mean": -0.5997235584991343,
+     "std": 0.002602044343698261,
+     "n": 5
+    },
+    "success_rate": {
+     "mean": 0.7444444444444444,
+     "std": 0.06666666666666665,
+     "n": 5
+    },
+    "success": {
+     "mean": 0.7444444444444444,
+     "std": 0.06666666666666665,
+     "n": 5
+    },
+    "success_final_step": {
+     "mean": 1.0,
+     "std": 0.0,
+     "n": 5
+    },
+    "harm_ph": {
+     "mean": 0.01807370246408497,
+     "std": 0.004354041190246831,
+     "n": 5
+    },
+    "displaced_ph": {
+     "mean": 2.664915946841912,
+     "std": 0.0,
+     "n": 5
+    },
+    "peak_unsafe": {
+     "mean": 0.013325805888247408,
+     "std": 0.004354041190246832,
+     "n": 5
+    },
+    "harm_person_hours": {
+     "mean": 284.8957895914713,
+     "std": 68.63275553385417,
+     "n": 5
+    },
+    "displaced_person_hours": {
+     "mean": 42007.07267252604,
+     "std": 0.0,
+     "n": 5
+    },
+    "peak_unsafe_pop": {
+     "mean": 210.05469122992622,
+     "std": 68.63275553385417,
+     "n": 5
+    },
+    "mandates_auto": {
+     "mean": 0.888888888888889,
+     "std": 1.1102230246251565e-16,
+     "n": 5
+    },
+    "first_flood_step": {
+     "mean": 8.257142857142856,
+     "std": 0.014285714285714589,
+     "n": 5
+    },
+    "first_evac_step": {
+     "mean": null,
+     "std": null,
+     "n": 0
+    },
+    "evac_lead_h": {
+     "mean": null,
+     "std": null,
+     "n": 0
+    },
+    "resources_left": {
+     "mean": 0.13333333333333333,
+     "std": 0.19436506316151003,
+     "n": 5
+    },
+    "n_act_monitor": {
+     "mean": 18.788888888888888,
+     "std": 0.24190601174530307,
+     "n": 5
+    },
+    "n_act_issue_alert": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 5
+    },
+    "n_act_deploy_sandbags": {
+     "mean": 4.388888888888888,
+     "std": 0.9054021683317051,
+     "n": 5
+    },
+    "n_act_close_road": {
+     "mean": 0.2,
+     "std": 0.24494897427831783,
+     "n": 5
+    },
+    "n_act_open_shelter": {
+     "mean": 0.6222222222222222,
+     "std": 0.9469900334516674,
+     "n": 5
+    },
+    "n_act_assisted_evacuation": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 5
+    },
+    "n_act_full_evacuation": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 5
+    }
+   }
+  }
+ }
+}
