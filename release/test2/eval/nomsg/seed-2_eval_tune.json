@@ -4016,7 +4016,7 @@
    "n_act_full_evacuation": 0.0
   }
  ],
- "checkpoint": "/opt/gnn_drl_ews/runs/v2-B/nomsg/seed-2/checkpoint.pt",
+ "checkpoint": "RUN_ROOT/runs/v2-B/nomsg/seed-2/checkpoint.pt",
  "set": "tune",
- "windows_csv": "/opt/gnn_drl_ews/data/eval/tune.csv"
+ "windows_csv": "RUN_ROOT/data/eval/tune.csv"
 }

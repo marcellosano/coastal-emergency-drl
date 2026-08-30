@@ -4484,7 +4484,7 @@
    "n_act_full_evacuation": 0.0
   }
  ],
- "checkpoint": "/opt/gnn_drl_ews/runs/v2-B/default/seed-3/checkpoint.pt",
+ "checkpoint": "RUN_ROOT/runs/v2-B/default/seed-3/checkpoint.pt",
  "set": "test",
- "windows_csv": "/opt/gnn_drl_ews/data/eval/test.csv"
+ "windows_csv": "RUN_ROOT/data/eval/test.csv"
 }

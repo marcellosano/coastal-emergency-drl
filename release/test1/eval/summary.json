@@ -2,8 +2,8 @@
  "sweep_id": "v2-main",
  "total_timesteps": 500000,
  "sets": {
-  "tune": "/opt/gnn_drl_ews/data/eval/tune.csv",
-  "test": "/opt/gnn_drl_ews/data/eval/test.csv"
+  "tune": "RUN_ROOT/data/eval/tune.csv",
+  "test": "RUN_ROOT/data/eval/test.csv"
  },
  "variant_overrides": {
   "default": {},
