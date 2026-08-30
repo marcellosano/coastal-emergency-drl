@@ -1,0 +1,55 @@
+{
+  "generated_at_utc": "2026-05-03T11:25:43Z",
+  "source_csv": "data/cache/lido/hazards/water_level_hourly.csv",
+  "seed": 42,
+  "window_hours": 24,
+  "min_separation_hours": 24,
+  "n_per_bin": 5,
+  "bin_edges_cm": {
+    "low": [
+      null,
+      110.0
+    ],
+    "medium": [
+      110.0,
+      130.0
+    ],
+    "high": [
+      130.0,
+      150.0
+    ],
+    "severe": [
+      150.0,
+      null
+    ]
+  },
+  "exclusion": {
+    "named_event_iso": "2022-11-22 00:00",
+    "buffer_hours": 48
+  },
+  "archive": {
+    "first_timestamp": "1983-01-01 01:00:00",
+    "last_timestamp": "2025-01-01 00:00:00",
+    "n_hourly_rows": 368184,
+    "level_cm_range": [
+      -87.0,
+      177.0
+    ]
+  },
+  "n_valid_windows_total": 346649,
+  "n_excluded_by_named_event_buffer": 97,
+  "n_per_bin_available_after_exclusion": {
+    "low": 340815,
+    "medium": 4926,
+    "high": 686,
+    "severe": 125
+  },
+  "n_per_bin_sampled": {
+    "low": 5,
+    "medium": 5,
+    "high": 5,
+    "severe": 5
+  },
+  "datum": "ZMPS (Zero Mareografico Punta della Salute)",
+  "time": "ora_solare (UTC+1, no DST). Timestamps naive."
+}
